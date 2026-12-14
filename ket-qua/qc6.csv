@@ -11,6 +11,6 @@ sequence_03,cam05,,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 (f0-9) de hieu 
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai cuboid track 5 (9.50 m ve 3.0-6.0 m) va xoa box ma track 90 (f4-11)
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,2,0,MDL,Rework,Xoa box ma track 90 (f4-11; 0 diem LiDAR) va sua chieu dai cuboid track 5 (f0-19)
-sequence_05,cam01,12,chua_kiem,1,0,SNS,Rework,"Nguoi dung thay khop f12 nhung lech f19; sua cam01 tai f19, Hold doan12-18 de kiem onset, khong khang dinh bat dau f12 da duoc xac nhan thi giac"
+sequence_05,cam01,12,chua_kiem,1,0,SNS,Rework,"Rework calibration f12-19: goc quy doi vuot0.5deg; dua ve<=0.5deg va kiem lai. Nguoi dung thay lech nhe tu f0; f0-11 duoi nguong, khong doi moc co tho"
 sequence_05,cam03,,chua_kiem,2,0,LBL,Rework,"Da xac nhan doi ID3-8 tai f14-15; sua ID tu f15, kiem tinh lien tuc truoc Release"
 sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chua kiem cam05 truc tiep; khong suy ra Release tu viec khong co co. ID3-8 da xac nhan tren cam03, can sua nhan chung"

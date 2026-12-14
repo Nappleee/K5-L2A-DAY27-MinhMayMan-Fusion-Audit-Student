@@ -22,8 +22,8 @@ Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`),
 
 | Đơn vị | Quyết định | Bằng chứng | Điều kiện |
 | --- | --- | --- | --- |
-| cam01 f19 | Rework, SNS phù hợp số liệu | Người dùng thấy lệch tại f19; máy báo trung vị 0,75° trên f12–19 | Hiệu chuẩn và kiểm lại cuboid chiếu, góc lệch ≤ 0,5° |
-| cam01 f12–18 | Hold | Người dùng thấy khớp tại f12, chưa nhất quán với mốc máy báo | Rà ranh giới bắt đầu, đối chiếu đúng cuboid và camera trước khi chốt đoạn sửa |
+| cam01 f12–19 | Rework, SNS | Máy báo góc quy đổi trung vị 0,75°; người dùng thấy lệch nhẹ từ f0, lệch tại f19 | Hiệu chuẩn đoạn vượt chuẩn f12–19; đưa đại lượng kiểm tra ≤ 0,5° và kiểm lại |
+| cam01 f0–11, riêng tiêu chí calibration | Đạt theo số liệu | Residual trung vị mỗi frame 1,55–2,90 px, góc quy đổi 0,089–0,166° < 0,5° | Không yêu cầu residual bằng 0; kết luận này không Release mọi nhãn trong đoạn |
 | Cặp track 3–8 từ f15 | Rework, LBL | Người dùng xác nhận đổi ID giữa f14–15 trên cam03 | Gán lại ID đúng từ f15; kiểm tính liên tục cả hai track trước Release |
 | Phần chưa kiểm khác | Hold | Chưa có xác nhận trực tiếp đầy đủ | Kiểm bổ sung trong ngân sách, không suy ra sạch từ không có cờ |
 

@@ -204,7 +204,7 @@ def make_pdf(total):
     remaining = len(flags) - checked
     id_confirmed = all(r["correct"] == "yes" for r in flags if r["rule"] == "implied_speed")
     calibration = next(r for r in flags if r["rule"] == "calib_step")
-    calib_status = "đã thấy lệch ở f19" if calibration["correct"] == "yes" else "chưa chốt"
+    calib_status = "vượt chuẩn từ f12" if calibration["correct"] == "yes" else "chưa chốt"
     id_status = "đã xác nhận ID swap LBL" if id_confirmed else "nghi ID swap LBL"
     seq5_used = sum(r["seq"] == "sequence_05" for r in rows("audit_log.csv"))
     pdfmetrics.registerFont(TTFont("Arial", "C:/Windows/Fonts/arial.ttf"))
@@ -254,10 +254,10 @@ def make_pdf(total):
     text(48,382,"lock-d27 đã push trước lần chạy duy nhất; giữ nguyên ngưỡng.",19,True)
     for y,s in [(327,f"cam01 · f12–19 · 0,75° > 0,5° → {calib_status}"),(281,f"Track 3 · f14–15 · 94,59 m/s → {id_status}"),(235,f"Track 8 · f14–15 · 90,89 m/s → {id_status}")]: text(48,y,s,20)
     text(48,173,"Xe đỏ track 1: box bị ẩn trong giao diện; dữ liệu có đủ cuboid.",18)
-    text(48,127,f"Đã thấy lỗi {correct}/{checked} cờ; cam01 khớp f12, lệch f19. Chưa xác nhận mốc f12.",17,True,accent)
+    text(48,127,"Cam01: lệch nhẹ từ f0; f0–11 dưới 0,5°, f12–19 vượt 0,5°.",18,True,accent)
     c.showPage()
     base(5, "Bàn giao theo camera, đoạn frame và track", "Nguồn: qc6.csv; decision.md; holdout_report.md; submission_status.md")
-    bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: sửa ID 3–8 từ f15, cam01 f19; Hold đoạn chưa rõ mốc bắt đầu."]
+    bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: Rework ID 3–8 từ f15, calibration cam01 f12–19; phần chưa kiểm Hold."]
     for j,s in enumerate(bullets): text(48,382-j*43,s,18)
     budget = (f"Đã ghi {total} lượt; cần đối chiếu thêm số lượt cam01 và ID xe đã xem."
               if review.get("camera_budget_needs_reconciliation") else

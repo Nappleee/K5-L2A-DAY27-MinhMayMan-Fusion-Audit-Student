@@ -27,7 +27,7 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 - Tag lock-d27 đã push trước lần chạy duy nhất, giữ nguyên ngưỡng.
 - Ba cờ: calibration cam01 f12–19 (0,75°), implied_speed track 3 và 8 f14–15 (95/91 m/s làm tròn).
 - Người dùng xác nhận ID3–8 đổi ID trên cam03 giữa f14–15. Hai cờ ID đúng; Rework ID từ f15.
-- Cam01: người dùng thấy khớp f12, nhưng lệch f19. Đã thấy lỗi tại f19, chưa xác nhận mốc bắt đầu f12. Rework f19, Hold đoạn f12–18 để đối chiếu ranh giới.
+- Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
 - Đã thấy lỗi tương ứng 3/3 cờ; không khẳng định độ chính xác khoảng frame 100%. Không có nhãn chuẩn độc lập để đo recall.
 - checked/correct=yes xác nhận sự hiện diện lỗi. Kết quả thô riêng trong flags_holdout_raw.csv; thông tin phản hồi trong visual_review.json. Không chạy lại bộ phát hiện.
 - Chi tiết: [holdout_report.md](../../ket-qua/holdout_report.md).
@@ -38,7 +38,7 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 - Sequence 02: Release theo hồ sơ luyện tập.
 - Sequence 03: Rework cam05 f0–9, yaw track 2 f6–9 và ID swap 4–6 f11–12.
 - Sequence 04: Rework chiều dài track 5 và box ma track 90 f4–11.
-- Sequence 05: Rework ID3–8 từ f15, Rework cam01 f19; Hold đoạn cam01 chưa rõ onset và phần chưa kiểm.
+- Sequence 05: Rework calibration cam01 f12–19 và ID3–8 từ f15; phần chưa kiểm giữ Hold.
 - Xem [qc6.csv](../../ket-qua/qc6.csv), [decision.md](../../ket-qua/decision.md). QC tổng hợp theo camera nên có thể Hold cả hàng camera; quyết định chi tiết ưu tiên đúng đoạn/track.
 - Nhật ký 19/30 lượt, gồm 14 lượt luyện tập, 1 ảnh local AI mở và 4 lượt track/frame kiểm ID theo phản hồi người dùng. Hai lượt cam01 chờ biết ID xe để ghi đúng nhật ký.
 
@@ -62,4 +62,4 @@ Việc nộp URL trên LMS bằng tài khoản từng người và buổi chất
 
 Ảnh toàn cửa sổ người dùng gửi ở frame 0 cho thấy Object 1 có thuộc tính track_id 1 và biểu tượng con mắt gạch chéo: đối tượng đang bị ẩn trong giao diện CVAT. API đã xác nhận cuboid track 1 có đủ 20 frame, outside=false. Vì vậy hiện tượng xe đỏ không có đường viền không được tính là lỗi thiếu nhãn mới; không thêm hoặc sửa box dữ liệu cho hiện tượng này. Người dùng đã được hướng dẫn bật lại biểu tượng con mắt. Chưa có ảnh sau thao tác để xác minh hiển thị đã khôi phục.
 
-Ảnh frame 0 không giải quyết mốc calibration f12–19: giữ nguyên hai quan sát trước đó là f12 khớp và f19 lệch, chưa xác nhận frame bắt đầu. Nhật ký cam01 và tổng lượt xem vẫn cần đối chiếu theo ID/frame thực tế; không tự suy ra rằng mọi lượt xem trước đều là track 1.
+Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.

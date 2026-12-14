@@ -26,7 +26,7 @@ Tùy chọn `--min-team-size 3` là ngoại lệ Coach đã cho phép. Lệnh m�
 
 ## Cần thao tác trực tiếp trước khi chốt bàn giao
 
-1. Đã nhận phản hồi trực tiếp cho ba cờ: ID3–8 đổi tại f14–15; cam01 khớp f12, lệch f19. Các cờ xác nhận sự hiện diện lỗi. Còn cần rà mốc bắt đầu calibration và xác định ID xe đã xem tại cam01 để hoàn thiện nhật ký. Rework theo quyết định; phần chưa rõ giữ Hold.
+1. Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
 2. Các thành viên đối chiếu đóng góp cá nhân kế thừa từ bộ hồ sơ import và tự trình bày câu trả lời khi chất vấn.
 3. Mỗi người tự nộp URL repo public trên LMS bằng tài khoản cá nhân và hoàn thành phần trình bày/chất vấn.
 
@@ -38,4 +38,4 @@ Phần cộng điểm CVAT là tùy chọn, chưa thực hiện. Hồ sơ đủ 
 
 Ảnh toàn cửa sổ người dùng gửi ở frame 0 cho thấy Object 1 có thuộc tính track_id 1 và biểu tượng con mắt gạch chéo: đối tượng đang bị ẩn trong giao diện CVAT. API đã xác nhận cuboid track 1 có đủ 20 frame, outside=false. Vì vậy hiện tượng xe đỏ không có đường viền không được tính là lỗi thiếu nhãn mới; không thêm hoặc sửa box dữ liệu cho hiện tượng này. Người dùng đã được hướng dẫn bật lại biểu tượng con mắt. Chưa có ảnh sau thao tác để xác minh hiển thị đã khôi phục.
 
-Ảnh frame 0 không giải quyết mốc calibration f12–19: giữ nguyên hai quan sát trước đó là f12 khớp và f19 lệch, chưa xác nhận frame bắt đầu. Nhật ký cam01 và tổng lượt xem vẫn cần đối chiếu theo ID/frame thực tế; không tự suy ra rằng mọi lượt xem trước đều là track 1.
+Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
