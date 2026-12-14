@@ -48,7 +48,8 @@
       "candidate_track_id": 1,
       "candidate_basis": "Track1 co hinh chieu ngoai cung ben phai tai f12 va f19; chua duoc nguoi dung doi chieu danh tinh",
       "data_check": "Track1 co cuboid CVAT du20frames, outside=false; khong tu them nhan thieu",
-      "next_step": "Chon thuoc tinh track_id1 va bat hien thi; doi chieu xe do voi doi tuong thuc te"
+      "next_step": "Kiem tra trang thai an/hien cua doi tuong trong Objects va doi chieu track_id; chua tu them box hoac khang dinh xe do la track1",
+      "screenshot_observation": "Anh nguoi dung gui cho thay xe mau do lon sat mep phai khong co duong vien cuboid; cac xe khac co duong vien. Anh cat khong hien so frame hoac danh sach Objects."
     }
   ],
   "camera_budget_needs_reconciliation": true

@@ -49,3 +49,5 @@ Người dùng báo hiện tượng ở tất cả frame cam01 và nhiều ID c�
 API CVAT xác nhận track_id1 (object ID 42) có cuboid ở đủ 20 frame, outside=false. Hình chiếu theo hình học lab vẫn tồn tại tại f12 và f19, cạnh phải lần lượt 1918,37 và 1914,13px trong ảnh rộng 1920px. Vì vậy không tự thêm box hoặc gán lỗi thiếu nhãn chỉ từ việc không thấy hộp trên màn hình. Cần chọn đúng track_id, bật hiển thị đối tượng và đối chiếu hộp chiếu. Bằng chứng: cam01_visibility.csv.
 
 Phản hồi tất cả frame chưa có nhật ký theo track/frame để đối chiếu số lượt đã mở. Các số dư ngân sách tính trước đó chỉ dựa trên lượt đã ghi và hai lượt cam01 cụ thể; chưa chứng nhận tổng quỹ sau phản hồi mới. Giữ số liệu thực tế, không tự điền ID hoặc lượt kiểm chưa xác định.
+
+Ảnh người dùng gửi xác nhận xe đỏ lớn sát mép phải không có đường viền cuboid, trong khi các xe khác có. Ảnh cắt không hiển thị số frame hoặc danh sách Objects, nên chưa xác nhận được ID hay trạng thái ẩn/hiện. Đây là bằng chứng hiện tượng hiển thị; không phủ nhận việc track1 có cuboid trong dữ liệu và cũng không đủ để kết luận xe đỏ chính là track1.
