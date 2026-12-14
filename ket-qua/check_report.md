@@ -11,7 +11,7 @@
 | `yaw_flip` (trong `size_drift`) | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | Track 2 f6–9, yaw lật 180,0°, mã `LBL` |
 | `implied_speed` | `sequence_03` | 2 | 2 | 2 | 0 | 2/2 | Track 4 và Track 6 f11–12 nhảy 84 m/s do hoán đổi ID (ID swap), mã `LBL` |
 | `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | Track 90 f4–11 có 0 điểm LiDAR/frame, không có xe trên ảnh (box ma), mã `MDL` (hoặc `LBL`) |
-| **Tổng cộng** | **seq 01–04** | **8** | **8** | **8** | **0** | **8/8** | Đã dùng 14/30 lượt mở ảnh (còn 16 lượt cho hold-out `sequence_05`) |
+| **Tổng cộng** | **seq 01–04** | **8** | **8** | **8** | **0** | **8/8** | Luyện tập có 14 dòng/11 bộ ảnh khác nhau; kết luận ngân sách cuối bài nằm ở mục nhật ký cập nhật |
 
 ## 2. Xử lý sequence sạch (`sequence_02`) và điều chỉnh ngưỡng
 
@@ -58,3 +58,18 @@ Bốn bảng sức khỏe và 8 cờ tái tính khớp bộ kết quả import. 
 CUSUM tính lại: nền median tất cả residual cam03 trong f0–4 = 2,1904 px, k=3 px; f8 = 15,0829, f19 = 168,0781. Calibration seq01 f8–19: xe đỗ/xe chạy 18,7073/20,5277 px; đồng bộ seq03 f0–9: 1,9301/12,4804 px. Không trộn trung vị toàn sequence với trung vị đoạn lỗi.
 
 Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
+
+
+## Nhật ký và ngân sách sau xác nhận đầy đủ
+
+Người dùng xác nhận đã xem cam01 toàn bộ frame 0–19 và cam03 frame 14,15 của sequence 05. Người dùng cũng xác nhận cụ thể ID 2 (xe đỗ) và ID 7 (xe chạy) đều lệch tại frame 12 và 19 của cam01. Hai xe nằm trong cùng ảnh nên ghi một lượt ảnh, dùng ID 2 làm track neo và nêu ID 7 trong finding.
+
+- Giữ nguyên 14 dòng nhật ký luyện tập kế thừa; chúng tương ứng 11 bộ ảnh khác nhau vì có các dòng cùng seq/frame/cam nhưng khác track.
+- Sequence05 có 22 bộ ảnh khác nhau: 20 cam01 và 2 cam03. Ảnh cam01/f12 do AI mở trước và người dùng xem lại không được tính thành hai bộ ảnh mới.
+- Nhật ký chính có 36 dòng, tương ứng 33 bộ ảnh khác nhau toàn bài. Đã vượt quỹ 30 ảnh và giới hạn 10 ảnh/sequence; riêng sequence 05 vượt 12 ảnh.
+- Có 17 frame cam01 người dùng xác nhận đã mở nhưng chưa báo ID cụ thể. Các trường track_id tương ứng để trống, có reason và finding giải thích; không gán tất cả cho track1 hoặc bịa ID để làm bộ kiểm tra đạt.
+- Đối tượng 1 bị ẩn được ghi tại frame 0 theo ảnh toàn cửa sổ. Hai ảnh cam03 ghi một dòng/frame và nêu cả cặp 3–8 trong finding, tránh tính hai track trên một ảnh thành hai lượt mới.
+- Bản nhật ký trước khi có xác nhận đầy đủ được lưu ở audit_log_before_full_review.csv, là bằng chứng lịch sử, không cộng thêm vào ngân sách chính.
+- budget_review.json và visual_review.json lưu căn cứ. Bộ kiểm tra submission hiện không đạt do vượt ngân sách và thiếu ID ở 17 dòng. Mốc đã đạt trước đây là kết quả trước khi người dùng cung cấp đầy đủ các lượt đã xem.
+
+Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Cần báo Coach việc vượt quỹ và phần nhật ký không có ID để Coach quyết định cách đánh giá. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.

@@ -28,3 +28,7 @@ Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`),
 | Phần chưa kiểm khác | Hold | Chưa có xác nhận trực tiếp đầy đủ | Kiểm bổ sung trong ngân sách, không suy ra sạch từ không có cờ |
 
 Các quyết định Rework chưa đồng nghĩa dữ liệu gốc đã được sửa. Không chạy lại hold-out; giữ kết quả thô và mã băm. Chi tiết: [holdout_report.md](holdout_report.md).
+
+## Giới hạn quy trình
+
+Nhật ký cập nhật có 36 dòng / 33 ảnh khác nhau; sequence 05 có 22 ảnh, vượt quỹ đề bài. 17 dòng cam01 chưa có ID cụ thể nên giữ trống. Điều này ảnh hưởng điều kiện nộp bài và cần báo Coach; không thay đổi các kết luận kỹ thuật hoặc che giấu bằng cách cắt bớt log.

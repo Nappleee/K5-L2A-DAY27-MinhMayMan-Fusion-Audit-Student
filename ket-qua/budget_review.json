@@ -1,0 +1,11 @@
+{
+  "audit_rows": 36,
+  "unique_images": 33,
+  "sequence_05_images": 22,
+  "global_limit": 30,
+  "per_sequence_limit": 10,
+  "missing_track_id_rows": 17,
+  "budget_pass": false,
+  "basis": "Nguoi dung xac nhan cam01 frame0-19 va cam03 frame14,15; dem anh khac nhau theo(seq,frame,cam). Giu14dong luyen tap goc, co3dong cung anh nhung khac track.",
+  "raw_archive": "ket-qua/audit_log_before_full_review.csv"
+}

@@ -1,0 +1,12 @@
+{
+  "tool_tests": "passed: tests/test_labkit.py",
+  "submission_check": "failed: real budget overruns and 17 missing track IDs",
+  "expected_submission_exit_code": 1,
+  "pdf_pages": 5,
+  "pdf_text_bounds": "passed",
+  "locked_thresholds": "byte-identical to lock-d27",
+  "raw_holdout_hash": "matches original run receipt",
+  "holdout_detection_run_count": 1,
+  "lms_submission": "not performed",
+  "coach_budget_exception": "not requested or granted in this session"
+}

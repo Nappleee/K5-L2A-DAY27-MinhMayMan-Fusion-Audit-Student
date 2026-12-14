@@ -13,8 +13,25 @@ sequence_03,12,6,cam01,P2,implied_speed track 6 f11-12 (84 m/s),track 6 nhay ngu
 sequence_04,10,5,cam01,P3,size_plausible track 5 f0-19 (l=9.50m),xe con binh thuong nhung cuboid dai 9.50 m thua han phia sau; xac nhan size_plausible (LBL)
 sequence_04,7,90,cam01,P3,no_support track 90 f4-11 (<10 pts),vi tri cuboid track 90 tren cam01 la mat duong trong va 0 diem LiDAR; xac nhan box ma (MDL)
 sequence_04,7,90,cam05,P3,no_support track 90 kiem cheo cam05,cam05 cung khong co vat the tai vi tri track 90; xac nhan box ma tien gan nhan (MDL)
-sequence_05,12,1,cam01,AI,kiem anh synthetic local sau khi chay holdout; khong phai xac nhan CVAT,anh local da mo; so lieu calibration 0.7455 deg; chua xem cuboid chieu trong CVAT nen giu checked/correct trong
-sequence_05,14,3,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
-sequence_05,14,8,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
-sequence_05,15,3,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
-sequence_05,15,8,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
+sequence_05,0,1,cam01,P1,"anh toan cua so nguoi dung gui, frame0; doi tuong1 duoc chon",Object1/track_id1 dang an (mat gach cheo); cuboid du lieu van ton tai. Nguoi dung bao cam01 lech nhe tu f0
+sequence_05,1,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,2,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,3,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,4,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,5,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,6,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,7,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,8,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,9,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,10,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,11,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,12,2,cam01,P1,nguoi dung xac nhan cu the ID2 va ID7 cung lech; neo luot anh vao ID2,"ID2 xe do va ID7 xe chay deu lech theo phan hoi; so lieu doan f12-19 vuot0.5deg. Cung mot anh, khong tinh them luot cho ID7"
+sequence_05,13,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,14,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,15,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,16,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,17,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,18,,cam01,P1,nguoi dung xac nhan da xem toan bo frame0-19 cam01,"Da xem anh; chua bao ID cu the tai frame nay. De trong track_id, khong tu suy ra ID tu cac frame khac"
+sequence_05,19,2,cam01,P1,nguoi dung xac nhan cu the ID2 va ID7 cung lech; neo luot anh vao ID2,"ID2 xe do va ID7 xe chay deu lech theo phan hoi; so lieu doan f12-19 vuot0.5deg. Cung mot anh, khong tinh them luot cho ID7"
+sequence_05,14,3,cam03,P1,nguoi dung xac nhan da xem f14-15 cam03; moi anh mot dong,Xac nhan ID3 va ID8 doi cho; LBL. Hai track tren cung anh khong tao them luot anh moi
+sequence_05,15,8,cam03,P1,nguoi dung xac nhan da xem f14-15 cam03; moi anh mot dong,Xac nhan ID3 va ID8 doi cho; LBL. Hai track tren cung anh khong tao them luot anh moi

@@ -27,7 +27,7 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 - Tag lock-d27 đã push trước lần chạy duy nhất, giữ nguyên ngưỡng.
 - Ba cờ: calibration cam01 f12–19 (0,75°), implied_speed track 3 và 8 f14–15 (95/91 m/s làm tròn).
 - Người dùng xác nhận ID3–8 đổi ID trên cam03 giữa f14–15. Hai cờ ID đúng; Rework ID từ f15.
-- Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
+- Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. ID 2 và ID 7 đã được xác nhận tại f12, f19; các lượt cam01 khác chưa được báo ID cụ thể.
 - Đã thấy lỗi tương ứng 3/3 cờ; không khẳng định độ chính xác khoảng frame 100%. Không có nhãn chuẩn độc lập để đo recall.
 - checked/correct=yes xác nhận sự hiện diện lỗi. Kết quả thô riêng trong flags_holdout_raw.csv; thông tin phản hồi trong visual_review.json. Không chạy lại bộ phát hiện.
 - Chi tiết: [holdout_report.md](../../ket-qua/holdout_report.md).
@@ -40,7 +40,6 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 - Sequence 04: Rework chiều dài track 5 và box ma track 90 f4–11.
 - Sequence 05: Rework calibration cam01 f12–19 và ID3–8 từ f15; phần chưa kiểm giữ Hold.
 - Xem [qc6.csv](../../ket-qua/qc6.csv), [decision.md](../../ket-qua/decision.md). QC tổng hợp theo camera nên có thể Hold cả hàng camera; quyết định chi tiết ưu tiên đúng đoạn/track.
-- Nhật ký 19/30 lượt, gồm 14 lượt luyện tập, 1 ảnh local AI mở và 4 lượt track/frame kiểm ID theo phản hồi người dùng. Hai lượt cam01 chờ biết ID xe để ghi đúng nhật ký.
 
 ## 5. Báo cáo cá nhân và trình bày
 
@@ -62,4 +61,18 @@ Việc nộp URL trên LMS bằng tài khoản từng người và buổi chất
 
 Ảnh toàn cửa sổ người dùng gửi ở frame 0 cho thấy Object 1 có thuộc tính track_id 1 và biểu tượng con mắt gạch chéo: đối tượng đang bị ẩn trong giao diện CVAT. API đã xác nhận cuboid track 1 có đủ 20 frame, outside=false. Vì vậy hiện tượng xe đỏ không có đường viền không được tính là lỗi thiếu nhãn mới; không thêm hoặc sửa box dữ liệu cho hiện tượng này. Người dùng đã được hướng dẫn bật lại biểu tượng con mắt. Chưa có ảnh sau thao tác để xác minh hiển thị đã khôi phục.
 
-Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. Nhật ký cam01 còn cần đối chiếu ID/frame thực tế.
+Cam01: người dùng làm rõ lệch nhẹ từ f0. Số liệu f0–11 dưới 0,5°; f12–19 vượt 0,5°. Rework calibration f12–19; không mở rộng cờ máy về f0. ID 2 và ID 7 đã được xác nhận tại f12, f19; các lượt cam01 khác chưa được báo ID cụ thể.
+
+## Nhật ký và ngân sách sau xác nhận đầy đủ
+
+Người dùng xác nhận đã xem cam01 toàn bộ frame 0–19 và cam03 frame 14,15 của sequence 05. Người dùng cũng xác nhận cụ thể ID 2 (xe đỗ) và ID 7 (xe chạy) đều lệch tại frame 12 và 19 của cam01. Hai xe nằm trong cùng ảnh nên ghi một lượt ảnh, dùng ID 2 làm track neo và nêu ID 7 trong finding.
+
+- Giữ nguyên 14 dòng nhật ký luyện tập kế thừa; chúng tương ứng 11 bộ ảnh khác nhau vì có các dòng cùng seq/frame/cam nhưng khác track.
+- Sequence05 có 22 bộ ảnh khác nhau: 20 cam01 và 2 cam03. Ảnh cam01/f12 do AI mở trước và người dùng xem lại không được tính thành hai bộ ảnh mới.
+- Nhật ký chính có 36 dòng, tương ứng 33 bộ ảnh khác nhau toàn bài. Đã vượt quỹ 30 ảnh và giới hạn 10 ảnh/sequence; riêng sequence 05 vượt 12 ảnh.
+- Có 17 frame cam01 người dùng xác nhận đã mở nhưng chưa báo ID cụ thể. Các trường track_id tương ứng để trống, có reason và finding giải thích; không gán tất cả cho track1 hoặc bịa ID để làm bộ kiểm tra đạt.
+- Đối tượng 1 bị ẩn được ghi tại frame 0 theo ảnh toàn cửa sổ. Hai ảnh cam03 ghi một dòng/frame và nêu cả cặp 3–8 trong finding, tránh tính hai track trên một ảnh thành hai lượt mới.
+- Bản nhật ký trước khi có xác nhận đầy đủ được lưu ở audit_log_before_full_review.csv, là bằng chứng lịch sử, không cộng thêm vào ngân sách chính.
+- budget_review.json và visual_review.json lưu căn cứ. Bộ kiểm tra submission hiện không đạt do vượt ngân sách và thiếu ID ở 17 dòng. Mốc đã đạt trước đây là kết quả trước khi người dùng cung cấp đầy đủ các lượt đã xem.
+
+Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Cần báo Coach việc vượt quỹ và phần nhật ký không có ID để Coach quyết định cách đánh giá. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.

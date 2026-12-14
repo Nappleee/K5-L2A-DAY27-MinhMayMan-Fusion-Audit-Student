@@ -21,8 +21,11 @@
         12
       ],
       "cam": "cam01",
-      "track_ids": null,
-      "finding": "Nguoi dung lam ro: cam01 lech nhe tu frame0; khong dung mo ta khop tuyet doi tai f12 de bac bo nguong may",
+      "track_ids": [
+        2,
+        7
+      ],
+      "finding": "Nguoi dung xac nhan ID2 va ID7 deu lech tai f12; lam ro cam01 lech nhe tu f0",
       "limitation": "Quan sat thi giac khong cung dinh nghia voi moc vuot nguong0.5deg; so lieu vuot nguong tu f12",
       "decision": "Rework calibration cam01 f12-19 theo so lieu va phan hoi; f0-11 con duoi nguong",
       "previous_finding": "Khong bi lech, van khop than xe"
@@ -33,7 +36,10 @@
         19
       ],
       "cam": "cam01",
-      "track_ids": null,
+      "track_ids": [
+        2,
+        7
+      ],
       "finding": "Frame 19 co bi lech",
       "decision": "Rework calibration cam01 f12-19; f19 da duoc nguoi dung xac nhan lech"
     }
@@ -55,7 +61,7 @@
       "cause": "Anh toan cua so CVAT hien thi frame0, doi tuong so1 co thuoc tinh track_id1 va bieu tuong mat gach cheo: box dang bi an trong giao dien"
     }
   ],
-  "camera_budget_needs_reconciliation": true,
+  "camera_budget_needs_reconciliation": false,
   "calibration_clarification": {
     "source": "Phan hoi moi nhat cua nguoi dung",
     "cam": "cam01",
@@ -64,5 +70,60 @@
     "threshold_exceeded_from_frame": 12,
     "basis": "Median residual f0-11:1.5510-2.8959px; f12-19:12.3659-14.5528px; goc quy doi theo fx1000px va nguong0.5deg",
     "decision": "Khong doi co tho f12-19; Rework calibration f12-19; f0-11 duoi nguong, khong yeu cau residual bang0"
+  },
+  "budget_review": {
+    "audit_rows": 36,
+    "unique_images": 33,
+    "sequence_05_images": 22,
+    "global_limit": 30,
+    "per_sequence_limit": 10,
+    "missing_track_id_rows": 17,
+    "budget_pass": false,
+    "basis": "Nguoi dung xac nhan cam01 frame0-19 va cam03 frame14,15; dem anh khac nhau theo(seq,frame,cam). Giu14dong luyen tap goc, co3dong cung anh nhung khac track.",
+    "raw_archive": "ket-qua/audit_log_before_full_review.csv"
+  },
+  "full_review_confirmation": {
+    "source": "Nguoi dung tra loi hai cau hoi chot nhat ky",
+    "cam01_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "cam03_frames": [
+      14,
+      15
+    ],
+    "specific_observations": [
+      {
+        "frames": [
+          12,
+          19
+        ],
+        "cam": "cam01",
+        "track_ids": [
+          2,
+          7
+        ],
+        "finding": "Ca hai box deu lech o ca hai frame"
+      }
+    ],
+    "unknown_track_ids_at_other_cam01_frames": true
   }
 }
