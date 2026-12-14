@@ -20,18 +20,16 @@ Nhóm MinhMayMan, lớp L2A, Day27 Fusion Audit, Nhánh C. Thành viên: Nguyễ
 
 Repo có báo cáo nhóm/cá nhân, ngưỡng có lý do, kết quả luyện tập, lần chạy hold-out duy nhất sau tag lock-d27, QC, quyết định bàn giao và bản trình bày năm trang. Cờ hold-out gồm calibration cam01 f12–19 và hai cờ ID swap cặp 3–8 f14–15. Ngưỡng khóa và kết quả thô được giữ nguyên, có mã băm kiểm chứng.
 
-Nhóm công khai việc vượt ngân sách xem ảnh: sequence 05 có 22 bộ ảnh khác nhau; toàn bài có 33 bộ ảnh khác nhau, tương ứng 36 dòng nhật ký do các dòng luyện tập cùng ảnh nhưng khác track. Có 17 dòng cam01 chưa được ghi lại ID cụ thể. Chi tiết tại ket-qua/submission_status.md và budget_review.json. Nhóm không khai đã đạt bước kiểm tra submission hiện tại và không xóa lượt xem để làm đạt quỹ.
+Nhóm công khai việc vượt ngân sách xem ảnh: sequence 05 có 22 bộ ảnh khác nhau; toàn bài có 33 bộ ảnh khác nhau, tương ứng 36 dòng nhật ký do các dòng luyện tập cùng ảnh nhưng khác track. Có 17 dòng cam01 chưa được ghi lại ID cụ thể. Chi tiết tại ket-qua/submission_status.md và budget_review.json. Nhóm không khai đã đạt bước kiểm tra submission hiện tại và không xóa lượt xem để làm đạt quỹ. Coach chấp nhận hồ sơ hiện tại theo xác nhận của người dùng; ngoại lệ được ghi tại coach_acceptance.json.
 
-## Mẫu báo Coach về phần vượt quỹ
+## Ngoại lệ đã được Coach chấp nhận
 
-Thưa Coach, nhóm em đã xem toàn bộ frame 0–19 của cam01 và frame 14–15 của cam03 trên sequence 05, tổng cộng 22 bộ ảnh, vượt giới hạn 10 lượt/sequence. Tính cả luyện tập, hồ sơ có 33 bộ ảnh khác nhau, vượt quỹ 30 lượt. Nhật ký giữ nguyên các lượt đã xem; 17 dòng cam01 chưa ghi được ID cụ thể nên nhóm để trống và giải thích, không tự điền. Nhóm đã giữ nguyên ngưỡng khóa và chỉ chạy bộ phát hiện hold-out một lần. Nhờ Coach xem xét phần quy trình và hướng dẫn cách đánh giá phần vượt quỹ/thiếu ID này.
-
-Đây là bản nháp để người dùng tự gửi; hệ thống chưa gửi cho Coach.
+Sau khi nhóm công khai phần vượt quỹ và các ID chưa được báo, người dùng xác nhận “coach bảo như này cũng được”. Nhóm ghi nhận Coach chấp nhận hồ sơ hiện tại theo ngoại lệ, giữ nguyên mọi số lượt thực tế; xem coach_acceptance.json. Không cần gửi lại mẫu xin xem xét ở phiên bản trước. Công cụ kiểm tra chuẩn vẫn báo các giới hạn gốc; không mô tả kết quả đó là đã qua kiểm tra tự động.
 
 ## Kiểm tra trước khi bấm nộp
 
 - Mở URL repo và bản PDF năm trang.
-- Đọc rõ phần giới hạn ngân sách, không đánh dấu checklist ngân sách là đạt.
+- Giữ ghi chú Coach chấp nhận ngoại lệ ngân sách và ID thiếu; không đánh dấu điều kiện ngân sách gốc là đạt.
 - Xác nhận báo cáo cá nhân đúng đóng góp thực tế của từng người.
 - Từng người tự nộp URL trong LMS, giữ lại biên nhận hoặc trạng thái đã nộp.
 - Không chạy lại hold-out, không thay ngưỡng sau tag khóa.

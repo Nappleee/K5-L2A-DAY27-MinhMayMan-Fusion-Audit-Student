@@ -72,4 +72,9 @@ Người dùng xác nhận đã xem cam01 toàn bộ frame 0–19 và cam03 fram
 - Bản nhật ký trước khi có xác nhận đầy đủ được lưu ở audit_log_before_full_review.csv, là bằng chứng lịch sử, không cộng thêm vào ngân sách chính.
 - budget_review.json và visual_review.json lưu căn cứ. Bộ kiểm tra submission hiện không đạt do vượt ngân sách và thiếu ID ở 17 dòng. Mốc đã đạt trước đây là kết quả trước khi người dùng cung cấp đầy đủ các lượt đã xem.
 
-Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Cần báo Coach việc vượt quỹ và phần nhật ký không có ID để Coach quyết định cách đánh giá. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.
+Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Người dùng xác nhận Coach chấp nhận hồ sơ hiện tại sau khi đã công khai phần vượt quỹ và ID chưa được báo; ghi nhận ngoại lệ này trong coach_acceptance.json. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.
+
+
+## Chấp nhận ngoại lệ của Coach
+
+Sau khi được thông báo các giới hạn trên, người dùng xác nhận: “coach bảo như này cũng được”. Hồ sơ hiện tại được chốt để nộp theo ngoại lệ đó. Giữ nguyên nhật ký, số lượt và các ID chưa được cung cấp; không chỉnh công cụ để cho kết quả đạt giả. Lệnh kiểm tra chuẩn vẫn báo các giới hạn gốc, còn việc chấp nhận hồ sơ là ngoại lệ của Coach theo xác nhận của người dùng. Nguồn: coach_acceptance.json. Việc nộp URL trên LMS và trình bày/chất vấn vẫn do từng thành viên thực hiện.

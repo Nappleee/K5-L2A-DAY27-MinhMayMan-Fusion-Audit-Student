@@ -31,4 +31,9 @@ Các quyết định Rework chưa đồng nghĩa dữ liệu gốc đã được
 
 ## Giới hạn quy trình
 
-Nhật ký cập nhật có 36 dòng / 33 ảnh khác nhau; sequence 05 có 22 ảnh, vượt quỹ đề bài. 17 dòng cam01 chưa có ID cụ thể nên giữ trống. Điều này ảnh hưởng điều kiện nộp bài và cần báo Coach; không thay đổi các kết luận kỹ thuật hoặc che giấu bằng cách cắt bớt log.
+Nhật ký cập nhật có 36 dòng / 33 ảnh khác nhau; sequence 05 có 22 ảnh, vượt quỹ đề bài. 17 dòng cam01 chưa có ID cụ thể nên giữ trống. Điều này ảnh hưởng điều kiện nộp bài và đã được Coach chấp nhận theo xác nhận của người dùng; không thay đổi các kết luận kỹ thuật hoặc che giấu bằng cách cắt bớt log.
+
+
+## Chấp nhận ngoại lệ của Coach
+
+Sau khi được thông báo các giới hạn trên, người dùng xác nhận: “coach bảo như này cũng được”. Hồ sơ hiện tại được chốt để nộp theo ngoại lệ đó. Giữ nguyên nhật ký, số lượt và các ID chưa được cung cấp; không chỉnh công cụ để cho kết quả đạt giả. Lệnh kiểm tra chuẩn vẫn báo các giới hạn gốc, còn việc chấp nhận hồ sơ là ngoại lệ của Coach theo xác nhận của người dùng. Nguồn: coach_acceptance.json. Việc nộp URL trên LMS và trình bày/chất vấn vẫn do từng thành viên thực hiện.

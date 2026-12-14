@@ -8,5 +8,6 @@
   "raw_holdout_hash": "matches original run receipt",
   "holdout_detection_run_count": 1,
   "lms_submission": "not performed",
-  "coach_budget_exception": "not requested or granted in this session"
+  "coach_budget_exception": "User reports Coach accepts the current disclosed submission; see coach_acceptance.json",
+  "submission_acceptance": "Ready for user LMS submission under reported Coach exception; standard audit checker still reports the actual overruns/missing IDs"
 }

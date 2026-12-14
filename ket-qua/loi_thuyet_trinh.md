@@ -4,7 +4,7 @@ Thời lượng dự kiến: sáu phút cho năm trang. Đây là tài liệu ch
 
 ## Trang 1 · Phạm vi và nhóm (45 giây)
 
-Nhóm MinhMayMan gồm Nguyễn Hồ Bắc, Đinh Hữu Thái An và Nguyễn Nhật Minh, thực hiện Nhánh C. Nhóm dùng bộ kiểm tra camera–LiDAR và cuboid trên bốn sequence luyện tập, khóa ngưỡng ở tag lock-d27 rồi chạy sequence 05 đúng một lần. Bộ hồ sơ có tám cờ luyện tập và ba cờ hold-out. Các giới hạn về ngân sách xem ảnh được công khai ở trang cuối và báo cáo, không trình bày bài là đã đạt toàn bộ quy trình.
+Nhóm MinhMayMan gồm Nguyễn Hồ Bắc, Đinh Hữu Thái An và Nguyễn Nhật Minh, thực hiện Nhánh C. Nhóm dùng bộ kiểm tra camera–LiDAR và cuboid trên bốn sequence luyện tập, khóa ngưỡng ở tag lock-d27 rồi chạy sequence 05 đúng một lần. Bộ hồ sơ có tám cờ luyện tập và ba cờ hold-out. Các giới hạn về ngân sách xem ảnh được công khai ở trang cuối và báo cáo, nêu rõ Coach chấp nhận ngoại lệ theo xác nhận của nhóm.
 
 ## Trang 2 · Kết quả luyện tập (60 giây)
 
@@ -22,7 +22,7 @@ Lần chạy duy nhất phát hiện cam01 vượt tiêu chí từ frame 12–19
 
 Rework calibration cam01 f12–19 và ID 3–8 từ f15. Các đơn vị khác thực hiện theo decision.md; phần chưa kiểm giữ Hold. Rework là quyết định yêu cầu sửa, không có nghĩa nhóm đã sửa xong dữ liệu gốc.
 
-Nhóm đã vượt ngân sách: sequence 05 xem 22 bộ ảnh thay vì tối đa 10; toàn bài có 33 bộ ảnh khác nhau, 36 dòng nhật ký. Có 17 dòng chưa báo ID cụ thể. Nhóm giữ toàn bộ lượt đã xem và ghi rõ nguồn; bước kiểm tra submission hiện báo lỗi tương ứng. Nhóm cần báo Coach về phần quy trình này. Việc tự nộp URL trên LMS và chất vấn là trách nhiệm của từng thành viên.
+Nhóm đã vượt ngân sách: sequence 05 xem 22 bộ ảnh thay vì tối đa 10; toàn bài có 33 bộ ảnh khác nhau, 36 dòng nhật ký. Có 17 dòng chưa báo ID cụ thể. Nhóm giữ toàn bộ lượt đã xem và ghi rõ nguồn; bước kiểm tra submission hiện báo lỗi tương ứng. Coach đã chấp nhận hồ sơ hiện tại theo xác nhận của người dùng; nhóm vẫn công khai các số liệu và ID chưa rõ. Việc tự nộp URL trên LMS và chất vấn là trách nhiệm của từng thành viên.
 
 ## Câu hỏi có thể gặp
 
@@ -31,6 +31,6 @@ Nhóm đã vượt ngân sách: sequence 05 xem 22 bộ ảnh thay vì tối đa
 3. **Vì sao một ID swap có hai cờ?** Mỗi track bị nhảy vị trí có một implied_speed; cả hai thuộc cùng một sự cố đổi ID.
 4. **Vì sao xe đỏ không có box không được tính là thiếu nhãn?** Ảnh toàn cửa sổ cho thấy track_id 1 có mắt gạch chéo; API xác nhận cuboid tồn tại đủ 20 frame, outside=false. Cần bật hiển thị, không tự thêm box trùng.
 5. **Có khẳng định tìm được mọi lỗi không?** Không có nhãn chuẩn độc lập nên không khẳng định recall toàn dữ liệu 100%.
-6. **Đã tuân thủ ngân sách xem ảnh chưa?** Chưa. Nêu số 22/10 cho sequence 05, 33/30 bộ ảnh toàn bài và 17 dòng thiếu ID; không sửa nhật ký để khai đạt.
+6. **Đã tuân thủ ngân sách xem ảnh chưa?** Chưa. Nêu số 22/10 cho sequence 05, 33/30 bộ ảnh toàn bài và 17 dòng thiếu ID; không sửa nhật ký để khai đạt. Coach đã chấp nhận hồ sơ hiện tại theo xác nhận của nhóm, nên trình bày đây là ngoại lệ được chấp nhận.
 7. **Vì sao lệnh mặc định yêu cầu bốn người?** Đó là quy định gốc; tùy chọn --min-team-size 3 chỉ áp dụng vì Coach đã cho phép nhóm ba người, không thay đổi quỹ xem ảnh.
 8. **Làm sao chứng minh không chỉnh ngưỡng theo hold-out?** Đối chiếu thresholds.yaml với tag lock-d27 và SHA-256 trong holdout_run.json; kết quả thô được giữ riêng ở flags_holdout_raw.csv.

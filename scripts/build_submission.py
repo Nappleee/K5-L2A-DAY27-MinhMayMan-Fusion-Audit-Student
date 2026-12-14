@@ -226,7 +226,9 @@ def make_pdf(total):
     text(48, 390, "L2A · Nhánh C · Nhóm 3 người được Coach cho phép", 20)
     for y, s in [(338,"Nguyễn Hồ Bắc · 2A202603351 · P1"),(303,"Đinh Hữu Thái An · 2A202603283 · P2"),(268,"Nguyễn Nhật Minh · 2A202603210 · P3")]: text(48,y,s,20)
     text(48, 190, "8 cờ luyện tập  |  3 cờ hold-out  |  1 lần chạy hold-out", 25, True, accent)
-    summary = (f"Nhật ký {total} dòng / {budget_review['unique_images']} ảnh khác nhau; vượt quỹ 30 ảnh."
+    summary = (f"Nhật ký {total} dòng / {budget_review['unique_images']} ảnh; Coach chấp nhận ngoại lệ theo nhóm."
+               if review.get("coach_acceptance") else
+               f"Nhật ký {total} dòng / {budget_review['unique_images']} ảnh khác nhau; vượt quỹ 30 ảnh."
                if budget_review else f"Đã ghi {total}/30 lượt; {pending} lượt cam01 chờ ID; đã xem {checked}/3 cờ hold-out.")
     text(48, 144, summary, 18)
     c.showPage()
@@ -262,7 +264,9 @@ def make_pdf(total):
     base(5, "Bàn giao theo camera, đoạn frame và track", "Nguồn: qc6.csv; decision.md; holdout_report.md; submission_status.md")
     bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: Rework ID 3–8 từ f15, calibration cam01 f12–19; phần chưa kiểm Hold."]
     for j,s in enumerate(bullets): text(48,382-j*43,s,18)
-    budget = (f"Seq05: {budget_review['sequence_05_images']}/10 ảnh; toàn bài {budget_review['unique_images']}/30 ảnh. Báo Coach việc vượt quỹ."
+    budget = (f"Seq05: {budget_review['sequence_05_images']}/10 ảnh; toàn bài {budget_review['unique_images']}/30 ảnh. Coach chấp nhận theo nhóm."
+              if review.get("coach_acceptance") else
+              f"Seq05: {budget_review['sequence_05_images']}/10 ảnh; toàn bài {budget_review['unique_images']}/30 ảnh. Báo Coach việc vượt quỹ."
               if budget_review else f"Đã ghi {total} lượt; cần đối chiếu thêm số lượt cam01 và ID xe đã xem."
               if review.get("camera_budget_needs_reconciliation") else
               f"Tính cả lượt chờ ID: còn {30-total-pending} lượt; seq05 còn tối đa {10-seq5_used-pending} lượt.")

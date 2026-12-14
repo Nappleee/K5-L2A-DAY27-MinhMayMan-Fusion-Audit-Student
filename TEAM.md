@@ -6,6 +6,7 @@
 - Lớp / Level: L2A
 - Nhánh thực hiện: C
 - Ngoại lệ số thành viên: Coach đã cho phép nhóm 3 người, theo xác nhận của Nguyễn Hồ Bắc trong phiên làm bài ngày 14/12/2026. Tự kiểm bằng `python -m labkit --checkpoint submit --min-team-size 3`.
+- Ngoại lệ hồ sơ kiểm ảnh: sau khi công khai số lượt vượt quỹ và các ID chưa được báo, người dùng xác nhận Coach chấp nhận hồ sơ hiện tại. Xem [ghi nhận ngoại lệ](ket-qua/coach_acceptance.json); giữ nguyên số liệu thực tế, không khai rằng lệnh kiểm tra ngân sách chuẩn đã đạt.
 - Repo nhóm: `K5-L2A-DAY27-MinhMayMan-FusionAudit` — https://github.com/Nappleee/K5-L2A-DAY27-MinhMayMan-FusionAudit
 
 ## Thành viên

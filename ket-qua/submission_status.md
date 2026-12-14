@@ -12,7 +12,7 @@ Repo public: https://github.com/Nappleee/K5-L2A-DAY27-MinhMayMan-FusionAudit
 - Nhật ký đã cập nhật theo phản hồi đầy đủ; không bịa ID chưa được cung cấp.
 - Có hướng dẫn nộp bài và lời thuyết trình/chất vấn kèm theo.
 
-## Chưa đạt điều kiện quy trình
+## Ngoại lệ quy trình đã được Coach chấp nhận
 
 ## Nhật ký và ngân sách sau xác nhận đầy đủ
 
@@ -26,11 +26,11 @@ Người dùng xác nhận đã xem cam01 toàn bộ frame 0–19 và cam03 fram
 - Bản nhật ký trước khi có xác nhận đầy đủ được lưu ở audit_log_before_full_review.csv, là bằng chứng lịch sử, không cộng thêm vào ngân sách chính.
 - budget_review.json và visual_review.json lưu căn cứ. Bộ kiểm tra submission hiện không đạt do vượt ngân sách và thiếu ID ở 17 dòng. Mốc đã đạt trước đây là kết quả trước khi người dùng cung cấp đầy đủ các lượt đã xem.
 
-Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Cần báo Coach việc vượt quỹ và phần nhật ký không có ID để Coach quyết định cách đánh giá. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.
+Không xóa lượt thực tế, không tăng giới hạn công cụ, không chạy lại hold-out. Người dùng xác nhận Coach chấp nhận hồ sơ hiện tại sau khi đã công khai phần vượt quỹ và ID chưa được báo; ghi nhận ngoại lệ này trong coach_acceptance.json. Việc Rework trong quyết định bàn giao là kết luận kiểm định, không có nghĩa dữ liệu gốc đã được sửa.
 
 ## Việc cuối cùng cần người dùng thực hiện
 
-1. Báo Coach việc vượt quỹ và 17 dòng chưa xác định ID, dùng mẫu trong huong_dan_nop.md. Không tự khai đã đạt kiểm tra submission.
+1. Ghi kèm ngoại lệ Coach đã chấp nhận theo xác nhận của người dùng; giữ nguyên 22/10 ảnh sequence05, 33/30 ảnh toàn bài và 17 dòng chưa rõ ID. Không khai lệnh kiểm tra chuẩn đã đạt.
 2. Từng thành viên tự nộp URL repo trên LMS bằng tài khoản cá nhân, đúng hạn Coach công bố.
 3. Từng người đọc báo cáo cá nhân, xác nhận đóng góp kế thừa và chuẩn bị trình bày/chất vấn.
 
@@ -45,3 +45,8 @@ $env:PYTHONUTF8 = '1'
 ```
 
 Kiểm thử công cụ phải đạt. Kiểm tra hồ sơ submission hiện phải báo lỗi ngân sách và thiếu ID; không sửa công cụ để che các lỗi thực tế. Cờ --min-team-size 3 chỉ phục vụ ngoại lệ số người, không thay đổi ngân sách.
+
+
+## Chấp nhận ngoại lệ của Coach
+
+Sau khi được thông báo các giới hạn trên, người dùng xác nhận: “coach bảo như này cũng được”. Hồ sơ hiện tại được chốt để nộp theo ngoại lệ đó. Giữ nguyên nhật ký, số lượt và các ID chưa được cung cấp; không chỉnh công cụ để cho kết quả đạt giả. Lệnh kiểm tra chuẩn vẫn báo các giới hạn gốc, còn việc chấp nhận hồ sơ là ngoại lệ của Coach theo xác nhận của người dùng. Nguồn: coach_acceptance.json. Việc nộp URL trên LMS và trình bày/chất vấn vẫn do từng thành viên thực hiện.
