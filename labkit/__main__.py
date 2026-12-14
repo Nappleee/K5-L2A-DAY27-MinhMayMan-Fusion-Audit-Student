@@ -86,7 +86,7 @@ def parse_team_mssvs(team_path):
     return mssvs
 
 
-def check_team(root, problems):
+def check_team(root, problems, min_team_size=4):
     path = root / "TEAM.md"
     if not (path.is_file() and path.stat().st_size):
         problems.append("thiếu hoặc trống TEAM.md ở thư mục gốc")
@@ -95,8 +95,8 @@ def check_team(root, problems):
     if any(tok in txt for tok in ("<TenNhom>", "<Level>", "<HoVaTen>", "Kn-L")) or has_md_placeholder(txt):
         problems.append("TEAM.md: vẫn còn placeholder mẫu (<Level>, <TenNhom>, '...'; hãy điền đủ thông tin nhóm, bảng thành viên và mục T1)")
     mssvs = parse_team_mssvs(path)
-    if len(mssvs) < 4:
-        problems.append(f"TEAM.md: mới đọc được {len(mssvs)} MSSV hợp lệ trong bảng thành viên (cần nhóm 4–5 người)")
+    if len(mssvs) < min_team_size:
+        problems.append(f"TEAM.md: mới đọc được {len(mssvs)} MSSV hợp lệ trong bảng thành viên (cần tối thiểu {min_team_size} người)")
     return mssvs
 
 
@@ -205,7 +205,7 @@ def tracked_leaks(root=ROOT):
     return [n for n in files.splitlines() if FORBIDDEN.search(n) and n not in README_IMAGES]
 
 
-def check_submission(out, checkpoint, root=ROOT):
+def check_submission(out, checkpoint, root=ROOT, min_team_size=4):
     problems = []
     mssvs = []
     for cp in ORDER[:ORDER.index(checkpoint) + 1]:
@@ -214,7 +214,7 @@ def check_submission(out, checkpoint, root=ROOT):
             if not (path.is_file() and path.stat().st_size):
                 problems.append(f"thiếu hoặc trống {name}")
         if cp == "team":
-            mssvs = check_team(root, problems)
+            mssvs = check_team(root, problems, min_team_size=min_team_size)
         if cp == "thresholds" and (out / "thresholds.yaml").is_file():
             check_thresholds(out, problems)
         if cp == "flags":
@@ -234,6 +234,8 @@ def check_submission(out, checkpoint, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", choices=ORDER, default="submit")
+    parser.add_argument("--min-team-size", type=int, choices=(3, 4), default=4,
+                        help="mặc định 4; chỉ dùng 3 khi Coach đã cho phép và ghi nhận trong TEAM.md")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "ket-qua")
     parser.add_argument("--health", metavar="SEQ", help="in bảng sức khỏe track của một sequence, ví dụ sequence_01")
     parser.add_argument("--pack", type=Path, default=ROOT / "data", help="thư mục giải nén gói của coach")
@@ -248,7 +250,7 @@ def main():
         if code == 0:
             print(f"-> {out}")
         return code
-    problems = check_submission(args.out_dir, args.checkpoint, root=ROOT)
+    problems = check_submission(args.out_dir, args.checkpoint, root=ROOT, min_team_size=args.min_team_size)
     for issue in problems:
         print(f"✗ {issue}", file=sys.stderr)
     if problems:

@@ -1,0 +1,15 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,2,cam03,P1,calib_step cam03 f8-19 (xe do),xe do track 2 lech ~19.1 px tren anh; xac nhan bat dau lech calib tu frame 8
+sequence_01,8,7,cam03,P1,calib_step cam03 f8-19 (xe chay),xe chay track 7 lech ~22.2 px cung chieu xe do; khang dinh loi calibration (SNS)
+sequence_01,15,2,cam03,P1,calib_step cam03 kiem tra duy tri,xe do track 2 van lech ~18.8 px tai frame 15; buoc nhay calib duy tri den het seq
+sequence_01,15,3,cam01,P1,size_drift track 3 f10-19,cuboid keo dai tu 4.35 m len 5.44 m (+25%) vuot phia sau xe; xac nhan size_drift (LBL)
+sequence_02,1,8,cam03,P2,kiem tra seq 02 sach (gap f1 lon nhat),xe chay track 8 khop than xe (lech ~5 px trong nguong); khong loi dong bo
+sequence_02,10,1,cam01,P2,kiem tra ngau nhien seq 02 sach,xe do track 1 om khit than xe (~2 px); 3 nhan chung dong thuan; xac nhan seq 02 sach
+sequence_03,0,1,cam05,P2,moving_only cam05 f0-9 (xe do),xe do track 1 khop than xe (~1.6 px) tren cam05; loai tru loi calibration
+sequence_03,0,7,cam05,P2,moving_only cam05 f0-9 (xe chay),xe chay track 7 lech ~15.0 px sau than xe trong khi xe do khop; xac nhan lech dong bo (SNS/PRC)
+sequence_03,7,2,cam01,P2,yaw_flip track 2 f6-9,huong cuboid track 2 quay nguoc 180 do tu frame 6 den 9 du xe do yen; xac nhan yaw_flip (LBL)
+sequence_03,12,4,cam01,P2,implied_speed track 4 f11-12 (84 m/s),track 4 nhay tu x=23.03 m sang x=31.48 m doi cho voi track 6; xac nhan ID swap (LBL)
+sequence_03,12,6,cam01,P2,implied_speed track 6 f11-12 (84 m/s),track 6 nhay nguoc ve x=23.09 m (vi tri cu track 4); xac nhan cap ID swap 4-6 (LBL)
+sequence_04,10,5,cam01,P3,size_plausible track 5 f0-19 (l=9.50m),xe con binh thuong nhung cuboid dai 9.50 m thua han phia sau; xac nhan size_plausible (LBL)
+sequence_04,7,90,cam01,P3,no_support track 90 f4-11 (<10 pts),vi tri cuboid track 90 tren cam01 la mat duong trong va 0 diem LiDAR; xac nhan box ma (MDL)
+sequence_04,7,90,cam05,P3,no_support track 90 kiem cheo cam05,cam05 cung khong co vat the tai vi tri track 90; xac nhan box ma tien gan nhan (MDL)
