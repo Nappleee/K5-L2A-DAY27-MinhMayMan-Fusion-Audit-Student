@@ -34,10 +34,8 @@ Không chạy lại bộ phát hiện hold-out. Lệnh `summarize_evidence.py` c
 
 Phần cộng điểm CVAT là tùy chọn, chưa thực hiện. Hồ sơ đủ cấu trúc không đồng nghĩa Coach đã xác nhận chất lượng hoặc đủ điểm.
 
-## Xe màu đỏ bên phải không thấy box
+## Kết luận về xe đỏ bên phải
 
-Người dùng báo hiện tượng ở tất cả frame cam01 và nhiều ID cùng lệch. Đây là quan sát hiển thị, chưa xác định được ID xe đỏ. Số liệu hình chiếu tại f12 và f19 cho thấy track_id1 ngoài cùng bên phải, nên đây là ứng viên để đối chiếu, không phải danh tính đã xác nhận.
+Ảnh toàn cửa sổ người dùng gửi ở frame 0 cho thấy Object 1 có thuộc tính track_id 1 và biểu tượng con mắt gạch chéo: đối tượng đang bị ẩn trong giao diện CVAT. API đã xác nhận cuboid track 1 có đủ 20 frame, outside=false. Vì vậy hiện tượng xe đỏ không có đường viền không được tính là lỗi thiếu nhãn mới; không thêm hoặc sửa box dữ liệu cho hiện tượng này. Người dùng đã được hướng dẫn bật lại biểu tượng con mắt. Chưa có ảnh sau thao tác để xác minh hiển thị đã khôi phục.
 
-API CVAT xác nhận track_id1 (object ID 42) có cuboid ở đủ 20 frame, outside=false. Hình chiếu theo hình học lab vẫn tồn tại tại f12 và f19, cạnh phải lần lượt 1918,37 và 1914,13px trong ảnh rộng 1920px. Vì vậy không tự thêm box hoặc gán lỗi thiếu nhãn chỉ từ việc không thấy hộp trên màn hình. Cần chọn đúng track_id, bật hiển thị đối tượng và đối chiếu hộp chiếu. Bằng chứng: cam01_visibility.csv.
-
-Phản hồi tất cả frame chưa có nhật ký theo track/frame để đối chiếu số lượt đã mở. Các số dư ngân sách tính trước đó chỉ dựa trên lượt đã ghi và hai lượt cam01 cụ thể; chưa chứng nhận tổng quỹ sau phản hồi mới. Giữ số liệu thực tế, không tự điền ID hoặc lượt kiểm chưa xác định.
+Ảnh frame 0 không giải quyết mốc calibration f12–19: giữ nguyên hai quan sát trước đó là f12 khớp và f19 lệch, chưa xác nhận frame bắt đầu. Nhật ký cam01 và tổng lượt xem vẫn cần đối chiếu theo ID/frame thực tế; không tự suy ra rằng mọi lượt xem trước đều là track 1.

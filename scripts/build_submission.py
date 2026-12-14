@@ -253,7 +253,7 @@ def make_pdf(total):
     base(4, f"Hold-out: đã kiểm {checked}/3 cờ trên CVAT", "Nguồn: flags_holdout.csv; holdout_run.json; track_evidence.csv; phản hồi người dùng")
     text(48,382,"lock-d27 đã push trước lần chạy duy nhất; giữ nguyên ngưỡng.",19,True)
     for y,s in [(327,f"cam01 · f12–19 · 0,75° > 0,5° → {calib_status}"),(281,f"Track 3 · f14–15 · 94,59 m/s → {id_status}"),(235,f"Track 8 · f14–15 · 90,89 m/s → {id_status}")]: text(48,y,s,20)
-    text(48,173,"Xe đỏ bên phải không thấy box: chưa xác định ID; cần kiểm hiển thị.",18)
+    text(48,173,"Xe đỏ track 1: box bị ẩn trong giao diện; dữ liệu có đủ cuboid.",18)
     text(48,127,f"Đã thấy lỗi {correct}/{checked} cờ; cam01 khớp f12, lệch f19. Chưa xác nhận mốc f12.",17,True,accent)
     c.showPage()
     base(5, "Bàn giao theo camera, đoạn frame và track", "Nguồn: qc6.csv; decision.md; holdout_report.md; submission_status.md")

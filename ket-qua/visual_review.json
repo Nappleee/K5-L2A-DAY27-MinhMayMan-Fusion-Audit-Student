@@ -44,12 +44,14 @@
       "seq": "sequence_05",
       "frames_reported": "tat ca frame",
       "finding": "Hau nhu ID nao cung bi lech; xe ben phai mau do khong thay box",
-      "confirmed_track_id": null,
+      "confirmed_track_id": 1,
       "candidate_track_id": 1,
       "candidate_basis": "Track1 co hinh chieu ngoai cung ben phai tai f12 va f19; chua duoc nguoi dung doi chieu danh tinh",
       "data_check": "Track1 co cuboid CVAT du20frames, outside=false; khong tu them nhan thieu",
-      "next_step": "Kiem tra trang thai an/hien cua doi tuong trong Objects va doi chieu track_id; chua tu them box hoac khang dinh xe do la track1",
-      "screenshot_observation": "Anh nguoi dung gui cho thay xe mau do lon sat mep phai khong co duong vien cuboid; cac xe khac co duong vien. Anh cat khong hien so frame hoac danh sach Objects."
+      "next_step": "Nguoi dung bat lai bieu tuong mat cua doi tuong1; khong tao box moi. Chua co anh sau thao tac de xac nhan hien thi da khoi phuc.",
+      "screenshot_observation": "Anh toan cua so cho thay frame0, Object1/track_id1 duoc chon va co bieu tuong mat gach cheo; xe do ben phai khong hien cuboid",
+      "status": "resolved_display_cause",
+      "cause": "Anh toan cua so CVAT hien thi frame0, doi tuong so1 co thuoc tinh track_id1 va bieu tuong mat gach cheo: box dang bi an trong giao dien"
     }
   ],
   "camera_budget_needs_reconciliation": true
