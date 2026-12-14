@@ -9,5 +9,6 @@
   "stdout": "sequence_05: 3 flags -> ket-qua/flags_holdout.csv\n",
   "stderr": "",
   "finished_at_utc": "2026-12-14T08:51:00.278448+00:00",
-  "raw_flags_sha256": "ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f"
+  "raw_flags_sha256": "ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f",
+  "raw_flags_path": "ket-qua/flags_holdout_raw.csv"
 }

@@ -8,30 +8,36 @@
 - Lệnh và mã băm gói dữ liệu, kết quả thô: [holdout_run.json](holdout_run.json).
 - Script `summarize_evidence.py` chỉ tính bằng chứng số, không chạy lại các luật phát hiện.
 
-## Ba cờ phát hiện
+## Xác nhận trực tiếp của người dùng
 
-| Cờ | Bằng chứng số | Kết luận kỹ thuật | Xác nhận trực tiếp CVAT |
-| --- | --- | --- | --- |
-| cam01, f12–19, calib_step | 0,7455° > 0,5°; xe đỗ 13,40 px, xe chạy 12,41 px | Lệch calibration, SNS | Chưa kiểm |
-| track 3, f14–15, implied_speed | 94,59 m/s > 50 m/s | Nghi đổi ID với track 8, LBL | Chưa kiểm |
-| track 8, f14–15, implied_speed | 90,89 m/s > 50 m/s | Nghi đổi ID với track 3, LBL | Chưa kiểm |
+| Cờ | Kết quả quan sát trên CVAT | Trạng thái |
+| --- | --- | --- |
+| cam01, calib_step, máy báo f12–19 | Frame 12 vẫn khớp thân xe; frame 19 có bị lệch | Đã thấy lỗi ở f19; chưa xác nhận mốc bắt đầu f12 |
+| track 3, implied_speed, f14–15 | ID3 và ID8 bị đổi cho nhau trên cam03 | Đúng, LBL |
+| track 8, implied_speed, f14–15 | Cùng sự cố đổi ID3–8 trên cam03 | Đúng, LBL |
 
-Track 3 đổi từ (18,9108; −6,0732) m sang (13,6263; 1,7723) m; track 8 đổi từ (14,2802; 1,7909) m sang (18,8838; −6,0466) m. Kích thước cũng hoán đổi: track 3 từ 4,4024 m về 4,3123 m, track 8 đổi ngược lại. Đây là bằng chứng số cho cùng một sự cố ID swap, tạo hai cờ.
+Ba dòng checked=yes, correct=yes xác nhận sự hiện diện lỗi theo quan sát kết hợp số liệu, không khẳng định mọi frame trong khoảng máy báo đều đã xác nhận thị giác. Cờ calibration vẫn giữ khoảng phát hiện thô f12–19; phản hồi tại f12 không xác nhận mốc bắt đầu này. Không sửa ngưỡng hoặc chạy lại bộ phát hiện để ép khớp phản hồi.
 
-Cam03 và cam05 có độ lệch trung vị xe đỗ/xe chạy lần lượt 2,29/2,62 px và 2,18/2,09 px. Không suy ra cả sequence sạch chỉ từ việc không có cờ.
+## Bằng chứng số
 
-## Quyết định và giới hạn
+- Cam01 f12–19: 0,7455° > 0,5°; xe đỗ 13,40 px, xe chạy 12,41 px. Đây là số liệu trên đoạn máy báo, không phải phép đo lại từ các xe mà người dùng quan sát.
+- Track 3 nhảy 94,59 m/s và track 8 nhảy 90,89 m/s tại f14–15. Vị trí và kích thước hai xe hoán đổi, phù hợp quan sát đổi ID.
+- Cam03/cam05 có trung vị residual tĩnh/động 2,29/2,62 px và 2,18/2,09 px. Không suy ra toàn sequence sạch từ việc không có thêm cờ.
+- Đã thấy lỗi tương ứng 3/3 cờ ở các frame được báo lại; không báo precision theo khoảng frame là 100% vì mốc calibration chưa nhất quán. Không có nhãn chuẩn độc lập để tính recall.
 
-- Hold cam01 f12–19, chờ xác nhận cuboid chiếu trực tiếp trên CVAT; nếu xác nhận thì Rework hiệu chuẩn để góc lệch ≤ 0,5°.
-- Hold cặp track 3–8 từ f14 đến hết sequence, chờ kiểm tính liên tục ID tại f14–15; nếu xác nhận thì Rework ID từ f15 trở đi.
-- Các phần còn lại chưa có bằng chứng lỗi mới; chưa kết luận Release toàn bộ sequence 05.
-- `checked` và `correct` của ba cờ giữ trống. Chưa tính precision/recall cho hold-out; không có nhãn chuẩn để khẳng định tổng số lỗi thật.
-- Nhật ký hiện 15/30 lượt; 1 lượt mới là ảnh synthetic local do AI mở, không ghi thành lượt xác nhận CVAT của sinh viên. Còn 15 lượt; sequence 05 còn tối đa 9 lượt theo giới hạn 10 lượt/sequence.
+## Quyết định theo đơn vị nhỏ nhất
 
-## Kế hoạch kiểm CVAT (không chạy lại bộ phát hiện)
+- Rework cam01 tại f19 đã thấy lệch. Mã SNS là chẩn đoán phù hợp số liệu camera, cần kiểm sau hiệu chuẩn.
+- Hold cam01 f12–18 để kiểm thêm ranh giới bắt đầu và đối chiếu cuboid chiếu: người dùng thấy khớp tại f12, trong khi số liệu vượt ngưỡng từ f12.
+- Rework ID3–8 từ f15 trở đi; sau sửa phải kiểm lại tính liên tục trước Release. Đây là quyết định sửa, chưa thực hiện sửa dữ liệu gốc trong phiên này.
+- Phần chưa được kiểm trực tiếp giữ Hold. Không Release cả sequence 05.
 
-1. f12, cam01: đối chiếu một track xe đỗ và một track xe chạy, ghi riêng từng track vào nhật ký.
-2. f14 và f15, cam03: đối chiếu track 3, track 8; mỗi track tối đa 3 lượt cho cả sequence.
-3. Dùng lại các ảnh đã mở nếu cần. Chỉ sau khi xem mới cập nhật checked/correct và QC.
+## Nguồn và giới hạn nhật ký
 
-Bằng chứng: `camera_evidence.csv`, `track_evidence.csv`, `cusum_evidence.csv`, `track_health_05.csv`. Không có dữ liệu ảnh hoặc point cloud trong bài nộp.
+Quan sát được người dùng báo lại trong hội thoại, lưu có cấu trúc tại `visual_review.json`. Các lượt track/frame ID3–8 trên cam03 được ghi trong audit_log.csv. Chỉ ghi thêm hai lượt cam01 khi biết ID xe thực sự đã xem; không tự gán ID1 hoặc ID7 thay người dùng.
+
+Kết quả phát hiện thô giữ nguyên ở `flags_holdout_raw.csv`; mã SHA-256 trong `holdout_run.json` áp dụng cho bản này. `flags_holdout.csv` chỉ thêm đánh dấu xác nhận thủ công.
+
+Bằng chứng số: camera_evidence.csv, track_evidence.csv, cusum_evidence.csv, track_health_05.csv. Không đưa ảnh hoặc point cloud vào bài nộp.
+
+Ngân sách bảo thủ: 19 lượt đã ghi có track, cộng 2 lượt cam01 đã xem nhưng chờ ID = 21/30 lượt; còn 9 lượt toàn nhóm, tối đa 3 lượt mới cho sequence05. Chưa thể xác minh giới hạn mỗi track cho hai lượt chưa có ID.

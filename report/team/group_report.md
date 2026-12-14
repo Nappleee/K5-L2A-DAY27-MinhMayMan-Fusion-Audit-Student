@@ -24,10 +24,13 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 
 ## 3. Hold-out sequence 05
 
-- Tag `lock-d27` tại `03e1b13a` đã push trước lần chạy duy nhất.
-- Ba cờ: calibration cam01 f12–19 (0,75°), implied_speed track 3 và 8 f14–15 (95 và 91 m/s sau làm tròn).
-- Số liệu phù hợp hai sự cố: calibration SNS và đổi ID cặp 3–8 LBL. Chưa xác nhận trực tiếp trên CVAT nên để checked/correct trống, quyết định Hold.
-- Chi tiết, bằng chứng và kế hoạch kiểm: [holdout_report.md](../../ket-qua/holdout_report.md). Không chạy lại bộ phát hiện và không đổi ngưỡng.
+- Tag lock-d27 đã push trước lần chạy duy nhất, giữ nguyên ngưỡng.
+- Ba cờ: calibration cam01 f12–19 (0,75°), implied_speed track 3 và 8 f14–15 (95/91 m/s làm tròn).
+- Người dùng xác nhận ID3–8 đổi ID trên cam03 giữa f14–15. Hai cờ ID đúng; Rework ID từ f15.
+- Cam01: người dùng thấy khớp f12, nhưng lệch f19. Đã thấy lỗi tại f19, chưa xác nhận mốc bắt đầu f12. Rework f19, Hold đoạn f12–18 để đối chiếu ranh giới.
+- Đã thấy lỗi tương ứng 3/3 cờ; không khẳng định độ chính xác khoảng frame 100%. Không có nhãn chuẩn độc lập để đo recall.
+- checked/correct=yes xác nhận sự hiện diện lỗi. Kết quả thô riêng trong flags_holdout_raw.csv; thông tin phản hồi trong visual_review.json. Không chạy lại bộ phát hiện.
+- Chi tiết: [holdout_report.md](../../ket-qua/holdout_report.md).
 
 ## 4. QC và quyết định
 
@@ -35,9 +38,9 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 - Sequence 02: Release theo hồ sơ luyện tập.
 - Sequence 03: Rework cam05 f0–9, yaw track 2 f6–9 và ID swap 4–6 f11–12.
 - Sequence 04: Rework chiều dài track 5 và box ma track 90 f4–11.
-- Sequence 05: Hold các phần cần kiểm như trên; chưa bàn giao toàn bộ sequence.
+- Sequence 05: Rework ID3–8 từ f15, Rework cam01 f19; Hold đoạn cam01 chưa rõ onset và phần chưa kiểm.
 - Xem [qc6.csv](../../ket-qua/qc6.csv), [decision.md](../../ket-qua/decision.md). QC tổng hợp theo camera nên có thể Hold cả hàng camera; quyết định chi tiết ưu tiên đúng đoạn/track.
-- Nhật ký 15/30 lượt, trong đó 14 lượt kế thừa hồ sơ import và 1 ảnh synthetic local AI mở; chưa ghi thêm lượt CVAT không thực hiện.
+- Nhật ký 19/30 lượt, gồm 14 lượt luyện tập, 1 ảnh local AI mở và 4 lượt track/frame kiểm ID theo phản hồi người dùng. Hai lượt cam01 chờ biết ID xe để ghi đúng nhật ký.
 
 ## 5. Báo cáo cá nhân và trình bày
 
@@ -49,7 +52,7 @@ Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp c�
 
 ## 6. Cách sử dụng AI và tự kiểm
 
-AI hỗ trợ chạy script trên dữ liệu synthetic, đối chiếu CSV, hồi quy/CUSUM, soạn báo cáo và PDF. Bốn bộ cờ luyện tập được so khớp theo toàn bộ trường phát hiện; ngưỡng hold-out đối chiếu mã băm tại tag khóa. AI chỉ mở một ảnh synthetic local, chưa xác nhận cuboid chiếu trong CVAT. Thành viên cần đối chiếu các đóng góp kế thừa trước khi chất vấn.
+AI hỗ trợ chạy script trên dữ liệu synthetic, đối chiếu CSV, hồi quy/CUSUM, soạn báo cáo và PDF. Bốn bộ cờ luyện tập được so khớp theo toàn bộ trường phát hiện; ngưỡng hold-out đối chiếu mã băm tại tag khóa. AI mở một ảnh synthetic local; người dùng đã quan sát CVAT và báo lại các frame12/19 cam01 và14–15 cam03. Thành viên cần đối chiếu các đóng góp kế thừa trước khi chất vấn.
 
 Lệnh soát hồ sơ: `python -m labkit --checkpoint submit --min-team-size 3`. Tùy chọn 3 chỉ dùng theo ngoại lệ Coach đã cho phép; mặc định công cụ vẫn là 4.
 

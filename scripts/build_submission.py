@@ -23,6 +23,8 @@ def rows(name):
 
 
 def main():
+    if any(r["checked"] for r in rows("flags_holdout.csv")):
+        raise SystemExit("Hold-out đã được kiểm trực tiếp. Không ghi đè báo cáo đã xác nhận bằng bản nháp; chỉ gọi make_pdf khi cần cập nhật PDF.")
     receipt = json.loads((OUT / "holdout_run.json").read_text(encoding="utf-8"))
     assert receipt["exit_code"] == 0 and receipt["run_count"] == 1
     camera = rows("camera_evidence.csv")
@@ -193,6 +195,18 @@ Các câu trả lời được hỗ trợ soạn từ bài làm; thành viên c�
 
 
 def make_pdf(total):
+    flags = rows("flags_holdout.csv")
+    review_path = OUT / "visual_review.json"
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {"observations": []}
+    pending = sum(len(r["frames"]) for r in review["observations"] if r["track_ids"] is None)
+    checked = sum(r["checked"] == "yes" for r in flags)
+    correct = sum(r["checked"] == "yes" and r["correct"] == "yes" for r in flags)
+    remaining = len(flags) - checked
+    id_confirmed = all(r["correct"] == "yes" for r in flags if r["rule"] == "implied_speed")
+    calibration = next(r for r in flags if r["rule"] == "calib_step")
+    calib_status = "đã thấy lệch ở f19" if calibration["correct"] == "yes" else "chưa chốt"
+    id_status = "đã xác nhận ID swap LBL" if id_confirmed else "nghi ID swap LBL"
+    seq5_used = sum(r["seq"] == "sequence_05" for r in rows("audit_log.csv"))
     pdfmetrics.registerFont(TTFont("Arial", "C:/Windows/Fonts/arial.ttf"))
     pdfmetrics.registerFont(TTFont("ArialBold", "C:/Windows/Fonts/arialbd.ttf"))
     c = canvas.Canvas(str(OUT / "present.pdf"), pagesize=(960, 540))
@@ -211,7 +225,7 @@ def make_pdf(total):
     text(48, 390, "L2A · Nhánh C · Nhóm 3 người được Coach cho phép", 20)
     for y, s in [(338,"Nguyễn Hồ Bắc · 2A202603351 · P1"),(303,"Đinh Hữu Thái An · 2A202603283 · P2"),(268,"Nguyễn Nhật Minh · 2A202603210 · P3")]: text(48,y,s,20)
     text(48, 190, "8 cờ luyện tập  |  3 cờ hold-out  |  1 lần chạy hold-out", 25, True, accent)
-    text(48, 144, f"Nhật ký {total}/30 lượt; 3 cờ hold-out chờ xác nhận trực tiếp CVAT.", 19)
+    text(48, 144, f"Đã ghi {total}/30 lượt; {pending} lượt cam01 chờ ID; đã xem {checked}/3 cờ hold-out.", 18)
     c.showPage()
     base(2, "Kết quả luyện tập: 8 cờ, 7 sự cố ghi nhận", "Nguồn: flags_01..04.csv; check_report.md; precision theo hồ sơ import")
     cols=[48,220,380,555]
@@ -236,16 +250,16 @@ def make_pdf(total):
     text(570, 175, "Hồi quy toàn seq03/cam05:", 17)
     text(570, 143, "px = 1,9808·v + 1,2779", 19, True, accent)
     c.showPage()
-    base(4, "Hold-out: 3 cờ cần xác nhận trên CVAT", "Nguồn: flags_holdout.csv; holdout_run.json; track_evidence.csv")
+    base(4, f"Hold-out: đã kiểm {checked}/3 cờ trên CVAT", "Nguồn: flags_holdout.csv; holdout_run.json; track_evidence.csv; phản hồi người dùng")
     text(48,382,"lock-d27 đã push trước lần chạy duy nhất; giữ nguyên ngưỡng.",19,True)
-    for y,s in [(327,"cam01 · f12–19 · 0,75° > 0,5° → nghi calibration SNS"),(281,"Track 3 · f14–15 · 94,59 m/s > 50 → nghi ID swap LBL"),(235,"Track 8 · f14–15 · 90,89 m/s > 50 → nghi ID swap LBL")]: text(48,y,s,20)
+    for y,s in [(327,f"cam01 · f12–19 · 0,75° > 0,5° → {calib_status}"),(281,f"Track 3 · f14–15 · 94,59 m/s → {id_status}"),(235,f"Track 8 · f14–15 · 90,89 m/s → {id_status}")]: text(48,y,s,20)
     text(48,173,"Vị trí và kích thước của track 3–8 hoán đổi qua frame 15.",19)
-    text(48,127,"Hold cam01 và cặp 3–8; checked/correct giữ trống đến khi kiểm CVAT.",18,True,accent)
+    text(48,127,f"Đã thấy lỗi {correct}/{checked} cờ; cam01 khớp f12, lệch f19. Chưa xác nhận mốc f12.",17,True,accent)
     c.showPage()
     base(5, "Bàn giao theo camera, đoạn frame và track", "Nguồn: qc6.csv; decision.md; holdout_report.md; submission_status.md")
-    bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: Hold phần chưa xác nhận; kiểm cuboid trên CVAT trước khi Release."]
+    bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: sửa ID 3–8 từ f15, cam01 f19; Hold đoạn chưa rõ mốc bắt đầu."]
     for j,s in enumerate(bullets): text(48,382-j*43,s,18)
-    text(48,132,"Còn 15 lượt toàn nhóm; seq05 còn tối đa 9 lượt.",19,True,accent)
+    text(48,132,f"Tính cả lượt chờ ID: còn {30-total-pending} lượt; seq05 còn tối đa {10-seq5_used-pending} lượt.",19,True,accent)
     text(48,96,"Mỗi thành viên tự nộp URL LMS và chuẩn bị chất vấn theo bằng chứng.",17)
     c.save()
     print("Built reports and present.pdf (5 pages).")

@@ -14,3 +14,7 @@ sequence_04,10,5,cam01,P3,size_plausible track 5 f0-19 (l=9.50m),xe con binh thu
 sequence_04,7,90,cam01,P3,no_support track 90 f4-11 (<10 pts),vi tri cuboid track 90 tren cam01 la mat duong trong va 0 diem LiDAR; xac nhan box ma (MDL)
 sequence_04,7,90,cam05,P3,no_support track 90 kiem cheo cam05,cam05 cung khong co vat the tai vi tri track 90; xac nhan box ma tien gan nhan (MDL)
 sequence_05,12,1,cam01,AI,kiem anh synthetic local sau khi chay holdout; khong phai xac nhan CVAT,anh local da mo; so lieu calibration 0.7455 deg; chua xem cuboid chieu trong CVAT nen giu checked/correct trong
+sequence_05,14,3,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
+sequence_05,14,8,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
+sequence_05,15,3,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL
+sequence_05,15,8,cam03,P1,xac nhan implied_speed qua CVAT; phan hoi truc tiep cua nguoi dung,nguoi dung xac nhan cap xe ID 3 va 8 bi doi ID giua frame 14-15; loi LBL

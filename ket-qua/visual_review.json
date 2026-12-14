@@ -1,0 +1,41 @@
+{
+  "source": "Phan hoi truc tiep cua nguoi dung qua chat",
+  "observations": [
+    {
+      "seq": "sequence_05",
+      "frames": [
+        14,
+        15
+      ],
+      "cam": "cam03",
+      "track_ids": [
+        3,
+        8
+      ],
+      "finding": "Hai xe ID 3 va 8 bi doi ID",
+      "decision": "Rework ID tu frame15; kiem lai sau sua"
+    },
+    {
+      "seq": "sequence_05",
+      "frames": [
+        12
+      ],
+      "cam": "cam01",
+      "track_ids": null,
+      "finding": "Khong bi lech, van khop than xe",
+      "limitation": "Da hoi nguoi dung ID xe; chua xac nhan ranh gioi bat dau calibration frame12",
+      "decision": "Khong xac nhan co calibration tai onset frame12; Hold cam01 de doi chieu bat dong"
+    },
+    {
+      "seq": "sequence_05",
+      "frames": [
+        19
+      ],
+      "cam": "cam01",
+      "track_ids": null,
+      "finding": "Frame 19 co bi lech",
+      "decision": "Rework cam01 tai f19; Hold doan chua ro onset, khong tu y doi moc phat hien tho"
+    }
+  ],
+  "flag_interpretation": "checked/correct=yes xac nhan su hien dien loi; khong khang dinh toan bo khoang frame da duoc xac nhan thi giac"
+}

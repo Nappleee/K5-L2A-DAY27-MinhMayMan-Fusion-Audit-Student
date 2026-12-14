@@ -18,12 +18,13 @@ Quyết định được chốt theo **đơn vị nhỏ nhất đúng** (camera 
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 
-## Bổ sung sequence 05 sau lần chạy hold-out
+## Sequence 05 sau xác nhận trực tiếp
 
 | Đơn vị | Quyết định | Bằng chứng | Điều kiện |
 | --- | --- | --- | --- |
-| cam01 f12–19 | Hold, nghi SNS | 0,7455°; xe đỗ/xe chạy 13,40/12,41 px | Xem cuboid chiếu trong CVAT; nếu đúng thì hiệu chuẩn ≤ 0,5° |
-| Cặp track 3–8 từ f14 | Hold, nghi LBL | 94,59/90,89 m/s tại f14–15; vị trí và kích thước hoán đổi | Xác nhận liên tục ID f14–15, sau đó sửa ID từ f15 nếu đúng |
-| Phần còn lại | Hold phần chưa kiểm | Chưa có xác nhận trực tiếp CVAT cho sequence 05 | Kiểm bổ sung trong quỹ còn lại trước khi Release |
+| cam01 f19 | Rework, SNS phù hợp số liệu | Người dùng thấy lệch tại f19; máy báo trung vị 0,75° trên f12–19 | Hiệu chuẩn và kiểm lại cuboid chiếu, góc lệch ≤ 0,5° |
+| cam01 f12–18 | Hold | Người dùng thấy khớp tại f12, chưa nhất quán với mốc máy báo | Rà ranh giới bắt đầu, đối chiếu đúng cuboid và camera trước khi chốt đoạn sửa |
+| Cặp track 3–8 từ f15 | Rework, LBL | Người dùng xác nhận đổi ID giữa f14–15 trên cam03 | Gán lại ID đúng từ f15; kiểm tính liên tục cả hai track trước Release |
+| Phần chưa kiểm khác | Hold | Chưa có xác nhận trực tiếp đầy đủ | Kiểm bổ sung trong ngân sách, không suy ra sạch từ không có cờ |
 
-Bộ phát hiện đã chạy đúng một lần sau tag `lock-d27`; không còn chờ phát gói. Chi tiết: [holdout_report.md](holdout_report.md).
+Các quyết định Rework chưa đồng nghĩa dữ liệu gốc đã được sửa. Không chạy lại hold-out; giữ kết quả thô và mã băm. Chi tiết: [holdout_report.md](holdout_report.md).

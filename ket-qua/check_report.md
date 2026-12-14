@@ -57,4 +57,4 @@ Bốn bảng sức khỏe và 8 cờ tái tính khớp bộ kết quả import. 
 
 CUSUM tính lại: nền median tất cả residual cam03 trong f0–4 = 2,1904 px, k=3 px; f8 = 15,0829, f19 = 168,0781. Calibration seq01 f8–19: xe đỗ/xe chạy 18,7073/20,5277 px; đồng bộ seq03 f0–9: 1,9301/12,4804 px. Không trộn trung vị toàn sequence với trung vị đoạn lỗi.
 
-Nhật ký hiện 15/30 lượt. Hold-out có 3 cờ chưa xác nhận CVAT; không tính gộp vào precision 8/8 của luyện tập. Xem holdout_report.md.
+Nhật ký hiện 19/30 lượt. Hold-out đã có phản hồi người dùng cho 3 cờ: ID3–8 bị đổi; cam01 khớp tại f12 và lệch tại f19. Không tính gộp vào precision 8/8 luyện tập; chưa khẳng định chính xác mốc calibration f12. Xem holdout_report.md.

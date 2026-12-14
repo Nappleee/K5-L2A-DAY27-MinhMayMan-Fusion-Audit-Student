@@ -26,7 +26,7 @@ Tùy chọn `--min-team-size 3` là ngoại lệ Coach đã cho phép. Lệnh m�
 
 ## Cần thao tác trực tiếp trước khi chốt bàn giao
 
-1. Kiểm ba cờ hold-out trên CVAT theo `holdout_report.md`, sau đó cập nhật checked/correct và quyết định theo bằng chứng. Trong phiên tự động không có trình duyệt được kết nối để xem cuboid chiếu; các cờ hiện giữ trống, QC ghi Hold.
+1. Đã nhận phản hồi trực tiếp cho ba cờ: ID3–8 đổi tại f14–15; cam01 khớp f12, lệch f19. Các cờ xác nhận sự hiện diện lỗi. Còn cần rà mốc bắt đầu calibration và xác định ID xe đã xem tại cam01 để hoàn thiện nhật ký. Rework theo quyết định; phần chưa rõ giữ Hold.
 2. Các thành viên đối chiếu đóng góp cá nhân kế thừa từ bộ hồ sơ import và tự trình bày câu trả lời khi chất vấn.
 3. Mỗi người tự nộp URL repo public trên LMS bằng tài khoản cá nhân và hoàn thành phần trình bày/chất vấn.
 
