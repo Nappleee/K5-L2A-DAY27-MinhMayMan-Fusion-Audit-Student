@@ -64,7 +64,7 @@ def main():
         fill(root)
         # Real starter TEAM.md filled (keeping bottom ## Cá nhân section) must PASS
         real_team = (
-            (ROOT / "TEAM.md").read_text(encoding="utf-8")
+            (root / "TEAM.md").read_text(encoding="utf-8")
             .replace("- Tên nhóm (mã nhóm):", "- Tên nhóm (mã nhóm): N01")
             .replace("- Lớp / Level:", "- Lớp / Level: L3")
             .replace("K5-<Level>-DAY27-<TenNhom>-FusionAudit", "K5-L3-DAY27-N01-FusionAudit")
@@ -76,6 +76,16 @@ def main():
         )
         (root / "TEAM.md").write_text(real_team, encoding="utf-8")
         assert not [p for p in check_submission(out, "team", root=root) if "commit" not in p]
+
+        # Coach-approved three-person exception must not relax the default gate.
+        three = "\n".join(line for line in real_team.splitlines() if "2A20260004" not in line)
+        (root / "TEAM.md").write_text(three, encoding="utf-8")
+        assert any("TEAM.md" in p for p in check_submission(out, "team", root=root))
+        assert not [p for p in check_submission(out, "team", root=root, min_team_size=3) if "commit" not in p]
+        two = "\n".join(line for line in three.splitlines() if "2A20260003" not in line)
+        (root / "TEAM.md").write_text(two, encoding="utf-8")
+        assert any("TEAM.md" in p for p in check_submission(out, "team", root=root, min_team_size=3))
+        (root / "TEAM.md").write_text(real_team, encoding="utf-8")
 
         # TEAM.md leaving '...' in Họ tên must FAIL
         (root / "TEAM.md").write_text(real_team.replace("Nguyen Van An", "..."), encoding="utf-8")

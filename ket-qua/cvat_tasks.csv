@@ -1,0 +1,6 @@
+task,name,frames,tracks,job,url
+5,D27-MINHMAYMAN-seq05,20,10,5,http://localhost:8080/tasks/5/jobs/5
+4,D27-MINHMAYMAN-seq04,20,11,4,http://localhost:8080/tasks/4/jobs/4
+3,D27-MINHMAYMAN-seq03,20,10,3,http://localhost:8080/tasks/3/jobs/3
+2,D27-MINHMAYMAN-seq02,20,10,2,http://localhost:8080/tasks/2/jobs/2
+1,D27-MINHMAYMAN-seq01,20,10,1,http://localhost:8080/tasks/1/jobs/1

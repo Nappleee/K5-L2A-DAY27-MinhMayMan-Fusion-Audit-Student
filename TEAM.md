@@ -6,7 +6,7 @@
 - Lớp / Level: L2A
 - Nhánh thực hiện: C
 - Ngoại lệ số thành viên: Coach đã cho phép nhóm 3 người, theo xác nhận của Nguyễn Hồ Bắc trong phiên làm bài ngày 14/12/2026. Tự kiểm bằng `python -m labkit --checkpoint submit --min-team-size 3`.
-- Repo nhóm: `K5-L2-Day27-MinhMayMan-Fusion-Audit-Student`
+- Repo nhóm: `K5-L2A-DAY27-MinhMayMan-FusionAudit` — https://github.com/Nappleee/K5-L2A-DAY27-MinhMayMan-FusionAudit
 
 ## Thành viên
 

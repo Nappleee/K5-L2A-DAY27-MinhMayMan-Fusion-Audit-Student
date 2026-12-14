@@ -1,30 +1,56 @@
-# Báo cáo nhóm · Day 27
+# Báo cáo nhóm · Day 27 · MinhMayMan
 
-## 1. Thông tin nhóm
+## 1. Thành viên và phạm vi
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
-- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
+Lớp L2A, Nhánh C. Coach đã cho phép nhóm 3 người theo xác nhận của người dùng ngày 14/12/2026.
 
-## 2. Tóm tắt ngưỡng và kết quả kiểm định
+| Thành viên | MSSV | Vai trò |
+| --- | --- | --- |
+| Nguyễn Hồ Bắc | 2A202603351 | P1, ngưỡng và phân tích |
+| Đinh Hữu Thái An | 2A202603283 | P2, bộ kiểm tra và sequence 02–03 |
+| Nguyễn Nhật Minh | 2A202603210 | P3, nhật ký, QC, tổng hợp |
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+Phân công chi tiết: [TEAM.md](../../TEAM.md). Các phần ghi đóng góp cá nhân kế thừa hồ sơ import; AI không chứng nhận từng người đã trực tiếp thực hiện các thao tác đó.
 
-## 3. Kết quả sequence kiểm tra (sequence 05)
+## 2. Kết quả luyện tập đã đối chiếu lại
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+- Bốn bảng sức khỏe và tám cờ tái tính từ dữ liệu luyện tập khớp kết quả import.
+- Ngưỡng có lý do từ dữ liệu, `calib_deg = 0.5`; xem [thresholds.yaml](../../ket-qua/thresholds.yaml).
+- Hồ sơ import ghi 8/8 cờ đã xem và đúng, tương ứng 7 sự cố nhóm ghi nhận; đây là precision trên các cờ đã kiểm, không phải chứng minh toàn bộ dữ liệu không còn lỗi.
+- Recall 7/7 trong báo cáo cũ chỉ là ước lượng trên các sự cố nhóm đã tìm thấy, không có nhãn chuẩn độc lập.
+- Sequence 02 có 0 cờ, hai lượt kiểm trong nhật ký; không siết ngưỡng theo một frame nhiễu.
+- Bảng xe đỗ/xe chạy, hồi quy và CUSUM được tái tính trong [camera_evidence.csv](../../ket-qua/camera_evidence.csv), [cusum_evidence.csv](../../ket-qua/cusum_evidence.csv).
+- Cam03 sequence 01 f8–19: xe đỗ 18,71 px, xe chạy 20,53 px. Cam05 sequence 03 f0–9: xe đỗ 1,93 px, xe chạy 12,48 px; hồi quy toàn sequence `px = 1,9808·v + 1,2779`.
 
-...
+## 3. Hold-out sequence 05
 
-## 4. Quyết định bàn giao và điều kiện
+- Tag `lock-d27` tại `03e1b13a` đã push trước lần chạy duy nhất.
+- Ba cờ: calibration cam01 f12–19 (0,75°), implied_speed track 3 và 8 f14–15 (95 và 91 m/s sau làm tròn).
+- Số liệu phù hợp hai sự cố: calibration SNS và đổi ID cặp 3–8 LBL. Chưa xác nhận trực tiếp trên CVAT nên để checked/correct trống, quyết định Hold.
+- Chi tiết, bằng chứng và kế hoạch kiểm: [holdout_report.md](../../ket-qua/holdout_report.md). Không chạy lại bộ phát hiện và không đổi ngưỡng.
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
+## 4. QC và quyết định
 
-...
+- Sequence 01: Rework cam03 f8–19 và kích thước track 3 f10–19; Release phần sạch theo hồ sơ luyện tập.
+- Sequence 02: Release theo hồ sơ luyện tập.
+- Sequence 03: Rework cam05 f0–9, yaw track 2 f6–9 và ID swap 4–6 f11–12.
+- Sequence 04: Rework chiều dài track 5 và box ma track 90 f4–11.
+- Sequence 05: Hold các phần cần kiểm như trên; chưa bàn giao toàn bộ sequence.
+- Xem [qc6.csv](../../ket-qua/qc6.csv), [decision.md](../../ket-qua/decision.md). QC tổng hợp theo camera nên có thể Hold cả hàng camera; quyết định chi tiết ưu tiên đúng đoạn/track.
+- Nhật ký 15/30 lượt, trong đó 14 lượt kế thừa hồ sơ import và 1 ảnh synthetic local AI mở; chưa ghi thêm lượt CVAT không thực hiện.
 
-## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
+## 5. Báo cáo cá nhân và trình bày
 
-- Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+- [Nguyễn Hồ Bắc](2A202603351_NguyenHoBac.md)
+- [Đinh Hữu Thái An](2A202603283_DinhHuuThaiAn.md)
+- [Nguyễn Nhật Minh](2A202603210_NguyenNhatMinh.md)
+- [Bản trình bày 5 trang](../../ket-qua/present.pdf)
+- Không thực hiện phần cộng điểm CVAT tùy chọn.
+
+## 6. Cách sử dụng AI và tự kiểm
+
+AI hỗ trợ chạy script trên dữ liệu synthetic, đối chiếu CSV, hồi quy/CUSUM, soạn báo cáo và PDF. Bốn bộ cờ luyện tập được so khớp theo toàn bộ trường phát hiện; ngưỡng hold-out đối chiếu mã băm tại tag khóa. AI chỉ mở một ảnh synthetic local, chưa xác nhận cuboid chiếu trong CVAT. Thành viên cần đối chiếu các đóng góp kế thừa trước khi chất vấn.
+
+Lệnh soát hồ sơ: `python -m labkit --checkpoint submit --min-team-size 3`. Tùy chọn 3 chỉ dùng theo ngoại lệ Coach đã cho phép; mặc định công cụ vẫn là 4.
+
+Việc nộp URL trên LMS bằng tài khoản từng người và buổi chất vấn chưa được thực hiện trong phiên này.

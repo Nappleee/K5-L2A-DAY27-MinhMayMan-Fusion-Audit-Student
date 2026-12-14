@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sua kich thuoc cuboid track 3 (f10-19) ve chieu dai chuan 4.35 m (size_cv <= 0.05) va kiem lai
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chuan lai ngoai tham so cam03 tu frame 8-19 de do lech goc <= 0.5 deg (<= 9 px)
+sequence_01,cam05,,khong,1,0,LBL,Rework,Sua kich thuoc cuboid track 3 (f10-19) ve 4.35 m; cam05 calib va dong bo dat chuan
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sua yaw track 2 (f6-9) va tach lai ID swap cap track 4-6 tai frame 12 (v <= 50 m/s)
+sequence_03,cam03,,khong,3,0,LBL,Rework,Sua yaw track 2 (f6-9) va tach lai ID swap cap track 4-6 tai frame 12; cam03 sensor dat
+sequence_03,cam05,,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 (f0-9) de hieu moving-static <= 6.0 px va sua ID swap track 4-6
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai cuboid track 5 (9.50 m ve 3.0-6.0 m) va xoa box ma track 90 (f4-11)
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,MDL,Rework,Xoa box ma track 90 (f4-11; 0 diem LiDAR) va sua chieu dai cuboid track 5 (f0-19)
+sequence_05,cam01,12,chua_kiem,0,0,chua_kiem,Hold,Da chay holdout 1 lan; 3 co chua xac nhan CVAT. Kiem cam01 f12-19 va cap ID 3-8 f14-15; khong chay lai bo phat hien
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Da chay holdout 1 lan; 3 co chua xac nhan CVAT. Kiem cam01 f12-19 va cap ID 3-8 f14-15; khong chay lai bo phat hien
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Da chay holdout 1 lan; 3 co chua xac nhan CVAT. Kiem cam01 f12-19 va cap ID 3-8 f14-15; khong chay lai bo phat hien

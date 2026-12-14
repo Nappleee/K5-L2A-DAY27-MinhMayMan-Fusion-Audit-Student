@@ -1,0 +1,13 @@
+{
+  "started_at_utc": "2026-12-14T08:50:59.110467+00:00",
+  "command": "C:\\Users\\buck\\Napplee\\K5-L2-Day27-MinhMayMan-Fusion-Audit-Student\\.venv\\Scripts\\python.exe -X utf8 scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv",
+  "lock_commit": "03e1b13a5f9b29d9709fa36e9d2566b191a6c826",
+  "thresholds_sha256": "c6848bc3054422d48f58c47590bc69c087e25e26bfe60df162deb5b26b23909d",
+  "archive_sha256": "21804093beea0e147c4a07a706ca7f20bae288dd4d7fa575ed76de1833c0792d",
+  "run_count": 1,
+  "exit_code": 0,
+  "stdout": "sequence_05: 3 flags -> ket-qua/flags_holdout.csv\n",
+  "stderr": "",
+  "finished_at_utc": "2026-12-14T08:51:00.278448+00:00",
+  "raw_flags_sha256": "ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f"
+}

@@ -50,3 +50,11 @@ Trên chuỗi độ lệch trung vị theo frame của `sequence_01 / cam03` (m�
 ## 4. Recall ước lượng (Nhánh C)
 
 - **Recall = 7/7** sự cố lỗi nhóm xác nhận được trên `sequence_01..04` (tương ứng 8/8 cờ vì sự cố ID swap giữa track 4 và track 6 tạo 2 cờ `implied_speed`). Mẫu số = tổng số lỗi thật nhóm tìm thấy qua kết hợp phân bố `track_health` và 14 lượt kiểm tra trên CVAT.
+
+## 5. Đối chiếu tự động trên dữ liệu đã import
+
+Bốn bảng sức khỏe và 8 cờ tái tính khớp bộ kết quả import. Trạng thái checked/correct của luyện tập là ghi nhận kế thừa, không phải tám lượt CVAT mới trong phiên tự động. Các con số xấp xỉ ở phần trên giữ theo báo cáo import; số liệu tính lại chính xác nằm trong camera_evidence.csv và cusum_evidence.csv.
+
+CUSUM tính lại: nền median tất cả residual cam03 trong f0–4 = 2,1904 px, k=3 px; f8 = 15,0829, f19 = 168,0781. Calibration seq01 f8–19: xe đỗ/xe chạy 18,7073/20,5277 px; đồng bộ seq03 f0–9: 1,9301/12,4804 px. Không trộn trung vị toàn sequence với trung vị đoạn lỗi.
+
+Nhật ký hiện 15/30 lượt. Hold-out có 3 cờ chưa xác nhận CVAT; không tính gộp vào precision 8/8 của luyện tập. Xem holdout_report.md.
