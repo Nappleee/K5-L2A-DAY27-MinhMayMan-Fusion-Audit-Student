@@ -57,3 +57,11 @@ AI hỗ trợ chạy script trên dữ liệu synthetic, đối chiếu CSV, h�
 Lệnh soát hồ sơ: `python -m labkit --checkpoint submit --min-team-size 3`. Tùy chọn 3 chỉ dùng theo ngoại lệ Coach đã cho phép; mặc định công cụ vẫn là 4.
 
 Việc nộp URL trên LMS bằng tài khoản từng người và buổi chất vấn chưa được thực hiện trong phiên này.
+
+## Xe màu đỏ bên phải không thấy box
+
+Người dùng báo hiện tượng ở tất cả frame cam01 và nhiều ID cùng lệch. Đây là quan sát hiển thị, chưa xác định được ID xe đỏ. Số liệu hình chiếu tại f12 và f19 cho thấy track_id1 ngoài cùng bên phải, nên đây là ứng viên để đối chiếu, không phải danh tính đã xác nhận.
+
+API CVAT xác nhận track_id1 (object ID 42) có cuboid ở đủ 20 frame, outside=false. Hình chiếu theo hình học lab vẫn tồn tại tại f12 và f19, cạnh phải lần lượt 1918,37 và 1914,13px trong ảnh rộng 1920px. Vì vậy không tự thêm box hoặc gán lỗi thiếu nhãn chỉ từ việc không thấy hộp trên màn hình. Cần chọn đúng track_id, bật hiển thị đối tượng và đối chiếu hộp chiếu. Bằng chứng: cam01_visibility.csv.
+
+Phản hồi tất cả frame chưa có nhật ký theo track/frame để đối chiếu số lượt đã mở. Các số dư ngân sách tính trước đó chỉ dựa trên lượt đã ghi và hai lượt cam01 cụ thể; chưa chứng nhận tổng quỹ sau phản hồi mới. Giữ số liệu thực tế, không tự điền ID hoặc lượt kiểm chưa xác định.

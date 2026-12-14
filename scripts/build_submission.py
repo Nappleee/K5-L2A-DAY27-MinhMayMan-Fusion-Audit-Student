@@ -253,13 +253,16 @@ def make_pdf(total):
     base(4, f"Hold-out: đã kiểm {checked}/3 cờ trên CVAT", "Nguồn: flags_holdout.csv; holdout_run.json; track_evidence.csv; phản hồi người dùng")
     text(48,382,"lock-d27 đã push trước lần chạy duy nhất; giữ nguyên ngưỡng.",19,True)
     for y,s in [(327,f"cam01 · f12–19 · 0,75° > 0,5° → {calib_status}"),(281,f"Track 3 · f14–15 · 94,59 m/s → {id_status}"),(235,f"Track 8 · f14–15 · 90,89 m/s → {id_status}")]: text(48,y,s,20)
-    text(48,173,"Vị trí và kích thước của track 3–8 hoán đổi qua frame 15.",19)
+    text(48,173,"Xe đỏ bên phải không thấy box: chưa xác định ID; cần kiểm hiển thị.",18)
     text(48,127,f"Đã thấy lỗi {correct}/{checked} cờ; cam01 khớp f12, lệch f19. Chưa xác nhận mốc f12.",17,True,accent)
     c.showPage()
     base(5, "Bàn giao theo camera, đoạn frame và track", "Nguồn: qc6.csv; decision.md; holdout_report.md; submission_status.md")
     bullets=["Seq01: sửa cam03 f8–19 và kích thước track 3 f10–19.","Seq02: Release theo hai lượt kiểm trong hồ sơ luyện tập.","Seq03: sửa cam05 f0–9, yaw track 2 và ID cặp 4–6.","Seq04: sửa chiều dài track 5, xóa box ma track 90.","Seq05: sửa ID 3–8 từ f15, cam01 f19; Hold đoạn chưa rõ mốc bắt đầu."]
     for j,s in enumerate(bullets): text(48,382-j*43,s,18)
-    text(48,132,f"Tính cả lượt chờ ID: còn {30-total-pending} lượt; seq05 còn tối đa {10-seq5_used-pending} lượt.",19,True,accent)
+    budget = (f"Đã ghi {total} lượt; cần đối chiếu thêm số lượt cam01 và ID xe đã xem."
+              if review.get("camera_budget_needs_reconciliation") else
+              f"Tính cả lượt chờ ID: còn {30-total-pending} lượt; seq05 còn tối đa {10-seq5_used-pending} lượt.")
+    text(48,132,budget,18,True,accent)
     text(48,96,"Mỗi thành viên tự nộp URL LMS và chuẩn bị chất vấn theo bằng chứng.",17)
     c.save()
     print("Built reports and present.pdf (5 pages).")

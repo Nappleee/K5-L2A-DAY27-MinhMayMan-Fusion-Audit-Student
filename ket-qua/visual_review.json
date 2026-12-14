@@ -37,5 +37,19 @@
       "decision": "Rework cam01 tai f19; Hold doan chua ro onset, khong tu y doi moc phat hien tho"
     }
   ],
-  "flag_interpretation": "checked/correct=yes xac nhan su hien dien loi; khong khang dinh toan bo khoang frame da duoc xac nhan thi giac"
+  "flag_interpretation": "checked/correct=yes xac nhan su hien dien loi; khong khang dinh toan bo khoang frame da duoc xac nhan thi giac",
+  "unlocalized_findings": [
+    {
+      "cam": "cam01",
+      "seq": "sequence_05",
+      "frames_reported": "tat ca frame",
+      "finding": "Hau nhu ID nao cung bi lech; xe ben phai mau do khong thay box",
+      "confirmed_track_id": null,
+      "candidate_track_id": 1,
+      "candidate_basis": "Track1 co hinh chieu ngoai cung ben phai tai f12 va f19; chua duoc nguoi dung doi chieu danh tinh",
+      "data_check": "Track1 co cuboid CVAT du20frames, outside=false; khong tu them nhan thieu",
+      "next_step": "Chon thuoc tinh track_id1 va bat hien thi; doi chieu xe do voi doi tuong thuc te"
+    }
+  ],
+  "camera_budget_needs_reconciliation": true
 }
